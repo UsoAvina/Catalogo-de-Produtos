@@ -1,7 +1,7 @@
-tag;nome;preco;disponivel;acabamentos;tamanhos
-BR-01;Brinco Pendurado com Zircônias;58.99;sim;Dourado;15,16,17
-BR-02;Brinco Pendurado com Zircônias;69.99;sim;Prata;28,30,32
-BR-03;Brinco Retangular com Mini Zircônias;69.99;sim;Dourado;28,30,32
-BR-04;Brinco Retangular com Mini Zircônias;58.100;sim;Prata;15,16,18
-BR-05;Ponto de Luz Redondo Pequeno;69.99;sim;Dourado;28,30,32
-BR-06;Ponto de Luz Redondo Pequeno;69.99;sim;Prata;28,30,32
+tag;nome;preco;disponivel;acabamentos;descricao
+BR-01;Brinco Pendurado com Zircônias;58.99;sim;Ouro;Altura: 2cm  |  Largura: 0,4cm
+BR-02;Brinco Pendurado com Zircônias;69.99;sim;Prata;Altura: 2cm  |  Largura: 0,4cm
+BR-03;Brinco Retangular com Mini Zircônias;69.99;sim;Ouro;Altura: 0,8cm  |  Largura: 0,9cm
+BR-04;Brinco Retangular com Mini Zircônias;58.100;sim;Prata;Altura: 0,8cm  |  Largura: 0,9cm
+BR-05;Ponto de Luz Redondo Pequeno;69.99;sim;Ouro;6mm de diâmetro
+BR-06;Ponto de Luz Redondo Pequeno;69.99;sim;Prata;6mm de diâmetro

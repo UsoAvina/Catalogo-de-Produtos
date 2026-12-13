@@ -7,6 +7,27 @@ descrição da mudança.
 
 ---
 
+**V29** — 13/12/2026
+Cada produto passa a ter sua própria página (estilo loja virtual): ao
+clicar no cartão abre a tela com fotos (miniaturas + foto grande com
+zoom), preço, acabamento, quantidade, Comprar, Adicionar ao Carrinho e
+descrição. O endereço muda para #/produto/TAG (o botão Voltar do
+navegador funciona e dá para compartilhar o link). Removido o campo de
+tamanho/medida em todo o site (página, carrinho, pedido e WhatsApp). O
+produtos.csv troca a coluna "tamanhos" por "descricao".
+
+**V28** — 13/12/2026
+Novo mapa de categorias por prefixo da tag: BR=Brinco, CL=Colar,
+PL=Pulseira, AN=Anel. Choker e Conjuntos saíram do menu lateral por
+enquanto. Catálogo de exemplo atualizado para os novos prefixos.
+
+**V27** — 13/12/2026
+Nova paleta de cores aplicada em todo o site: marrom escuro #352B28
+(antes #523F31) e cinza-bege #D2CDC3 (antes #C6BDAE). Marrom médio
+#856F56 e areia #B79F7B continuam iguais. Atualizados também o hover do
+botão principal, as linhas divisórias, a cor do navegador no celular
+(theme-color / manifest) e as fotos provisórias.
+
 **V26** — 20/09/2026
 "Sobre nós" (menu lateral) agora rola até a mensagem da marca no topo.
 Criada a seção "Fale com a Avina" no final do site, em fundo marrom, com
