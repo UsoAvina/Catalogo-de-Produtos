@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V29
+  Versão: V30
   Data: 13/12/2026
-  Última mudança: cada produto agora tem sua própria página (fotos, preço,
-  acabamento, quantidade, Comprar / Adicionar ao Carrinho e descrição), aberta
-  ao clicar no cartão. Removido o campo de tamanho/medida; novo campo
-  "descricao" no produtos.csv.
+  Última mudança: rótulo "Acabamento" trocado por "Banho"; leitura do
+  produtos.csv corrigida para exibir acentos (aceita UTF-8 e ANSI/Windows).
 -->
 <html lang="pt-BR">
 <head>
@@ -817,7 +815,7 @@ function productSVG(category, variantIndex){
       tag;nome;preco;disponivel;acabamentos;descricao
       - preco: use ponto decimal, ex: 129.90
       - disponivel: sim ou nao
-      - acabamentos: lista separada por vírgula, ex: Dourado,Prata,Ouro Rosé
+      - banho (ou acabamentos): lista separada por vírgula, ex: Dourado,Prata,Ouro Rosé
       - descricao: texto da página do produto (opcional). Use | para quebrar
         linha. Não use ponto e vírgula dentro do texto.
    4) Publique o repositório no GitHub Pages. Importante: como o site
@@ -913,7 +911,7 @@ async function buildProductFromRow(row, index){
   const tag = (row.tag || '').toUpperCase().trim();
   const prefix = tag.split('-')[0];
   const category = CATEGORY_BY_PREFIX[prefix] || 'outro';
-  const finishes = parseList(row.acabamentos);
+  const finishes = parseList(row.banho || row.acabamentos);
 
   return {
     id: index + 1,
@@ -934,7 +932,13 @@ async function loadProducts(){
   try {
     const res = await fetch(CSV_FILE, { cache: 'no-store' });
     if (!res.ok) throw new Error('produtos.csv não encontrado (status ' + res.status + ')');
-    const text = await res.text();
+    // Lê o CSV em UTF-8 e, se o arquivo tiver sido salvo no Excel/Windows (ANSI),
+    // usa windows-1252 — assim os acentos aparecem certos nos dois casos.
+    const buf = await res.arrayBuffer();
+    let text;
+    try { text = new TextDecoder('utf-8', { fatal:true }).decode(buf); }
+    catch (e){ text = new TextDecoder('windows-1252').decode(buf); }
+    text = text.replace(/^\uFEFF/, '');
     const parsed = parseCSV(text);
     if (parsed.length > 0){
       rows = parsed;
@@ -1036,7 +1040,7 @@ function renderProductPage(){
         <div class="pp-price">${money(p.price)}</div>
         ${p.available ? `
         <div class="field">
-          <label>Acabamento: <span style="font-weight:400;">${esc(finish)}</span></label>
+          <label>Banho: <span style="font-weight:400;">${esc(finish)}</span></label>
           <div class="swatches">
             ${p.finishes.map(f => `<button class="swatch ${f===finish?'selected':''}" data-finish="${esc(f)}">${esc(f)}</button>`).join('')}
           </div>

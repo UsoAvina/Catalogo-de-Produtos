@@ -7,6 +7,12 @@ descrição da mudança.
 
 ---
 
+**V30** — 13/12/2026
+Na página do produto, o rótulo "Acabamento" virou "Banho". Corrigido o
+problema dos acentos (ex.: "Zirc�nias"): o site agora lê o produtos.csv
+tanto em UTF-8 quanto em ANSI/Windows-1252 (salvo pelo Excel). A coluna
+do CSV pode se chamar "banho" ou "acabamentos".
+
 **V29** — 13/12/2026
 Cada produto passa a ter sua própria página (estilo loja virtual): ao
 clicar no cartão abre a tela com fotos (miniaturas + foto grande com
