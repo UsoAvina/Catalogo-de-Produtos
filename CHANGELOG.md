@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V35** — 13/12/2026
+A página do produto agora mostra o código (ex.: BR-01). Na mensagem do
+pedido pelo WhatsApp, o código aparece entre parênteses no lugar do banho.
+
 **V34** — 13/12/2026
 Nova logo da Avina no cabeçalho, recortada, com fundo transparente e na
 cor marrom da paleta (#352B28). O favicon e o ícone de tela inicial não

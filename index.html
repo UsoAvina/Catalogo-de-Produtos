@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V34
+  Versão: V35
   Data: 13/12/2026
-  Última mudança: nova logo no cabeçalho (PNG com fundo transparente).
+  Última mudança: código do produto na página e na mensagem do WhatsApp.
 -->
 <html lang="pt-BR">
 <head>
@@ -1217,6 +1217,7 @@ function renderProductPage(){
       </div>
       <div class="pp-info">
         <h1 class="pp-name">${esc(p.name)}</h1>
+        <div style="font-size:0.85rem; color:var(--brown-mid); margin:0 0 10px;">Código: ${esc(p.tag)}</div>
         <div class="pp-price">${money(p.price)}</div>
         ${p.available ? `
         <div class="field">
@@ -1365,7 +1366,7 @@ const purchaseBody = document.getElementById('purchaseBody');
 function openPurchase(product, finish, qty){
   purchaseState = {
     stage:'final', mode:'buy', product,
-    order: [{ name: product.name, finish, qty, price: product.price }],
+    order: [{ tag: product.tag, name: product.name, finish, qty, price: product.price }],
     customer: { nome:'', pagamento:PAYMENT_METHODS[0], entrega:'retirada', celular:'', endereco:'' },
     error:'',
   };
@@ -1376,7 +1377,7 @@ function openPurchase(product, finish, qty){
 function openCheckoutFromCart(){
   if (cart.length === 0) return;
   const order = cart.map(item => {
-    return { name:item.name, finish:item.finish, qty:item.qty, price:item.price };
+    return { tag:item.tag, name:item.name, finish:item.finish, qty:item.qty, price:item.price };
   });
   purchaseState = {
     stage:'final', mode:'cartcheckout', product:null,
@@ -1500,8 +1501,7 @@ function buildWhatsAppMessage(order, customer){
   lines.push('➤ *Itens do pedido:*');
   lines.push('');
   order.forEach(item => {
-    const opts = item.finish || '';
-    lines.push(`- ${item.qty}x *${item.name}*${opts ? ' (' + opts + ')' : ''} — ${money(item.price * item.qty)}`);
+    lines.push(`- ${item.qty}x *${item.name}* (${item.tag}) — ${money(item.price * item.qty)}`);
   });
   lines.push('');
   lines.push(`➤ *Total:* ${money(total)}`);
@@ -1559,6 +1559,7 @@ function addToCartInternal(product, finish, qty){
   } else {
     cart.push({
       productId: product.id,
+      tag: product.tag,
       name: product.name,
       price: product.price,
       finish, qty,
