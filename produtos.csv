@@ -1,4 +1,7 @@
 tag;nome;preco;disponivel;acabamentos;tamanhos
-ANL-001;Anel RegulÃ¡vel Nara;58.99;sim;Dourado,Prata;15,16,17
-CHK-001;Choker Trevinho Mini;69.99;sim;Dourado,Prata;28,30,32
-CHK-002;Choker Trevinho Mini;69.99;sim;Dourado,Prata;28,30,32
+BR-01;Brinco Pendurado com Zircônias;58.99;sim;Dourado;15,16,17
+BR-02;Brinco Pendurado com Zircônias;69.99;sim;Prata;28,30,32
+BR-03;Brinco Retangular com Mini Zircônias;69.99;sim;Dourado;28,30,32
+BR-04;Brinco Retangular com Mini Zircônias;58.100;sim;Prata;15,16,18
+BR-05;Ponto de Luz Redondo Pequeno;69.99;sim;Dourado;28,30,32
+BR-06;Ponto de Luz Redondo Pequeno;69.99;sim;Prata;28,30,32
