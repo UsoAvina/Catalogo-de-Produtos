@@ -1,0 +1,51 @@
+tag;nome; preco ; preco_pix ; parcela_3x ;disponivel;acabamentos;descricao
+BR-01;Brinco Pendurado com Zircônias; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Altura: 2cm  |  Largura: 0,4cm
+BR-02;Brinco Pendurado com Zircônias; R$ 59,99 ; R$ 56,99 ; R$ 20,00 ;sim;Prata 925;Altura: 2cm  |  Largura: 0,4cm
+BR-03;Brinco Retangular com Mini Zircônias; R$ 60,99 ; R$ 57,94 ; R$ 20,33 ;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,9cm
+BR-04;Brinco Retangular com Mini Zircônias; R$ 61,99 ; R$ 58,89 ; R$ 20,66 ;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,9cm
+BR-05;Ponto de Luz Redondo Pequeno; R$ 62,99 ; R$ 59,84 ; R$ 21,00 ;sim;Ouro 18k;6mm de diâmetro
+BR-06;Ponto de Luz Redondo Pequeno; R$ 63,99 ; R$ 60,79 ; R$ 21,33 ;sim;Prata 925;6mm de diâmetro
+BR-07;Ponto de Luz Redondo Grande; R$ 64,99 ; R$ 61,74 ; R$ 21,66 ;sim;Ouro 18k;8mm de diâmetro
+BR-08;Ponto de Luz Redondo Grande; R$ 65,99 ; R$ 62,69 ; R$ 22,00 ;sim;Prata 925;8mm de diâmetro
+BR-09;Brinco Canutilho com Zircônia; R$ 66,99 ; R$ 63,64 ; R$ 22,33 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
+BR-10;Brinco Canutilho com Zircônia; R$ 67,99 ; R$ 64,59 ; R$ 22,66 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
+BR-11;Brinco Argola Click Lisa; R$ 68,99 ; R$ 65,54 ; R$ 23,00 ;sim;Ouro 18k;1,2cm de diâmetro
+BR-12;Brinco Argola Click Lisa; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;1,2cm de diâmetro
+BR-13;Brinco Ponto de Luz Caixa Alta; R$ 70,99 ; R$ 67,44 ; R$ 23,66 ;sim;Ouro 18k;0,5cm de diâmetro
+BR-14;Brinco Ponto de Luz Caixa Alta; R$ 71,99 ; R$ 68,39 ; R$ 24,00 ;sim;Prata 925;0,5cm de diâmetro
+BR-15;Brinco Ponto de Luz Oval Grande; R$ 72,99 ; R$ 69,34 ; R$ 24,33 ;sim;Ouro 18k;Altura: 1,0cm  |  Largura: 0,7cm
+BR-16;Brinco Ponto de Luz Oval Grande; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Altura: 1,0cm  |  Largura: 0,7cm
+BR-17;Brinco Ponto de Luz Oval Médio; R$ 74,99 ; R$ 71,24 ; R$ 25,00 ;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,6cm
+BR-18;Brinco Ponto de Luz Oval Médio; R$ 75,99 ; R$ 72,19 ; R$ 25,33 ;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,6cm
+BR-19;Brinco Ponto de Luz Oval Pequeno; R$ 76,99 ; R$ 73,14 ; R$ 25,66 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 0,5cm
+BR-20;Brinco Ponto de Luz Oval Pequeno; R$ 77,99 ; R$ 74,09 ; R$ 26,00 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 0,5cm
+BR-21;Brinco Ear Cuff com Zircônias; R$ 78,99 ; R$ 75,04 ; R$ 26,33 ;sim;Ouro 18k;Altura: 0,4cm  |  Largura: 2cm
+BR-22;Brinco Ear Cuff com Zircônias; R$ 79,99 ; R$ 75,99 ; R$ 26,66 ;sim;Prata 925;Altura: 0,4cm  |  Largura: 2cm
+BR-23;Brinco Ear Cuff Gota; R$ 80,99 ; R$ 76,94 ; R$ 27,00 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm
+BR-24;Brinco Ear Cuff Gota; R$ 81,99 ; R$ 77,89 ; R$ 27,33 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm
+BR-25;Brinco Tubinho Craquelado; R$ 82,99 ; R$ 78,84 ; R$ 27,66 ;sim;Ouro 18k;Altura: 0,1cm  |  Largura: 1,3cm
+BR-26;Brinco Tubinho Craquelado; R$ 83,99 ; R$ 79,79 ; R$ 28,00 ;sim;Prata 925;Altura: 0,1cm  |  Largura: 1,3cm
+BR-27;Brinco Redondo Liso; R$ 84,99 ; R$ 80,74 ; R$ 28,33 ;sim;Ouro 18k;1,1cm de diâmetro
+BR-28;Brinco Redondo Liso; R$ 85,99 ; R$ 81,69 ; R$ 28,66 ;sim;Prata 925;1,1cm de diâmetro
+BR-29;Brinco Tubinho Redondo Pequeno; R$ 86,99 ; R$ 82,64 ; R$ 29,00 ;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,4cm
+BR-30;Brinco Tubinho Redondo Pequeno; R$ 87,99 ; R$ 83,59 ; R$ 29,33 ;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,4cm
+BR-31;Brinco Tubinho Redondo Médio; R$ 88,99 ; R$ 84,54 ; R$ 29,66 ;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,5cm
+BR-32;Brinco Tubinho Redondo Médio; R$ 89,99 ; R$ 85,49 ; R$ 30,00 ;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,5cm
+BR-33;Brinco Argola Click com Zircônia; R$ 90,99 ; R$ 86,44 ; R$ 30,33 ;sim;Ouro 18k;1,3cm de diâmetro
+BR-34;Brinco Argola Click com Zircônia; R$ 91,99 ; R$ 87,39 ; R$ 30,66 ;sim;Prata 925;1,3cm de diâmetro
+CL-01;Choker Fita Laminada; R$ 92,99 ; R$ 88,34 ; R$ 31,00 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 2mm
+CL-02;Choker Fita Laminada; R$ 93,99 ; R$ 89,29 ; R$ 31,33 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 2mm
+CL-03;Choker Cartier com Zircônia Quadrada; R$ 94,99 ; R$ 90,24 ; R$ 31,66 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
+CL-04;Choker Cartier com Zircônia Quadrada; R$ 95,99 ; R$ 91,19 ; R$ 32,00 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
+CL-05;Colar Ponto de Luz Mini; R$ 96,99 ; R$ 92,14 ; R$ 32,33 ;sim;Ouro 18k;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
+CL-06;Colar Ponto de Luz Mini; R$ 97,99 ; R$ 93,09 ; R$ 32,66 ;sim;Prata 925;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
+CL-07;Choker Riviera Zircônia Navete; R$ 98,99 ; R$ 94,04 ; R$ 33,00 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm
+CL-08;Choker Riviera Zircônia Navete; R$ 99,99 ; R$ 94,99 ; R$ 33,33 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm
+PL-01;Pulseira Cartier ; R$ 100,99 ; R$ 95,94 ; R$ 33,66 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-02;Pulseira Cartier ; R$ 101,99 ; R$ 96,89 ; R$ 34,00 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-03;Pulseira Fita Laminada; R$ 102,99 ; R$ 97,84 ; R$ 34,33 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
+PL-04;Pulseira Fita Laminada; R$ 103,99 ; R$ 98,79 ; R$ 34,66 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
+PL-05;Pulseira Riviera Zircônia Navete; R$ 104,99 ; R$ 99,74 ; R$ 35,00 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-06;Pulseira Riviera Zircônia Navete; R$ 105,99 ; R$ 100,69 ; R$ 35,33 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-07;Pulseira Elo Retangular; R$ 106,99 ; R$ 101,64 ; R$ 35,66 ;sim;Ouro 18k;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
+PL-08;Pulseira Elo Retangular; R$ 107,99 ; R$ 102,59 ; R$ 36,00 ;sim;Prata 925;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
