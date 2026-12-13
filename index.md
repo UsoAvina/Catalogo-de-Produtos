@@ -7,6 +7,14 @@ descrição da mudança.
 
 ---
 
+**V32** — 13/12/2026
+Novo rodapé no fim do site: Departamentos (categorias do menu), Navegação
+(Quem somos, Trocas e devoluções, Perguntas frequentes, Política de
+privacidade, Fale conosco, Guia de medidas), Contatos (WhatsApp e e-mail),
+Instagram e linhas de meios de pagamento e de envio. Criadas as páginas
+informativas em #/info/NOME; os textos ficam em INFO_PAGES, no código
+(ainda vazios: mostram "Conteúdo em breve.").
+
 **V31** — 13/12/2026
 Dentro de cada categoria (Brinco, Colar, Pulseira, Anel) aparecem os
 botões "Ordenar" e "Filtrar", que abrem gavetas laterais. Ordenar: padrão,
