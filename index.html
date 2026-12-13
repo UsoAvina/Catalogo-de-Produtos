@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V30
+  Versão: V31
   Data: 13/12/2026
-  Última mudança: rótulo "Acabamento" trocado por "Banho"; leitura do
-  produtos.csv corrigida para exibir acentos (aceita UTF-8 e ANSI/Windows).
+  Última mudança: ao abrir uma categoria aparecem os botões "Ordenar" (preço,
+  A-Z, mais novos/antigos) e "Filtrar" (banho e faixa de preço).
 -->
 <html lang="pt-BR">
 <head>
@@ -575,6 +575,19 @@
     .pp-thumb{ flex:0 0 68px; }
     .pp-name{ font-size:1.4rem; }
   }
+
+  /* ---------- ORDENAR / FILTRAR (V31) ---------- */
+  .toolbar{ display:flex; gap:28px; margin:0 0 28px; }
+  .tool-btn{ background:none; border:none; padding:6px 0; font:inherit; font-size:1rem; color:var(--brown-dark); cursor:pointer; display:flex; align-items:center; gap:8px; }
+  .tool-btn svg{ width:19px; height:19px; }
+  .tool-btn:hover{ color:var(--brown-mid); }
+  .opt-row{ display:flex; align-items:center; gap:12px; padding:12px 0; font-size:0.95rem; cursor:pointer; }
+  .opt-row input{ width:18px; height:18px; accent-color:var(--brown-dark); margin:0; cursor:pointer; }
+  .panel-title{ font-size:1rem; font-weight:600; margin:22px 0 6px; color:var(--brown-dark); }
+  .panel-title:first-child{ margin-top:6px; }
+  .price-range{ display:flex; gap:12px; margin-top:10px; }
+  .price-range label{ flex:1; font-size:0.85rem; color:var(--brown-mid); }
+  .price-range input{ width:100%; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -633,6 +646,16 @@
 
 <main>
   <h1 class="section-title" id="sectionTitle"></h1>
+  <div class="toolbar" id="toolbar" hidden>
+    <button class="tool-btn" id="sortBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4"></path><path d="M17 20V4M13 8l4-4 4 4"></path></svg>
+      <span>Ordenar</span>
+    </button>
+    <button class="tool-btn" id="filterBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="17" x2="21" y2="17"></line><circle cx="9" cy="7" r="2.2" fill="var(--cream)"></circle><circle cx="15" cy="17" r="2.2" fill="var(--cream)"></circle></svg>
+      <span id="filterBtnLabel">Filtrar</span>
+    </button>
+  </div>
   <div class="grid" id="productGrid"></div>
 </main>
 
@@ -694,6 +717,26 @@
   </div>
   <div class="cart-items" id="cartItemsWrap"></div>
   <div class="cart-drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ORDENAR / FILTRAR -->
+<div class="drawer-overlay" id="panelOverlay"></div>
+<aside class="cart-drawer" id="sortDrawer" aria-label="Ordenar por">
+  <div class="cart-drawer-head">
+    <h2>Ordenar por</h2>
+    <button class="close-x" style="position:static;" data-close="panels">&times;</button>
+  </div>
+  <div class="cart-items" id="sortBody"></div>
+</aside>
+<aside class="cart-drawer" id="filterDrawer" aria-label="Filtrar">
+  <div class="cart-drawer-head">
+    <h2>Filtrar</h2>
+    <button class="close-x" style="position:static;" data-close="panels">&times;</button>
+  </div>
+  <div class="cart-items" id="filterBody"></div>
+  <div class="cart-drawer-foot">
+    <button class="btn" id="filterClearBtn" type="button">Limpar filtros</button>
+  </div>
 </aside>
 
 <!-- TOAST -->
@@ -956,6 +999,8 @@ async function loadProducts(){
 let PRODUCTS = [];
 let currentFilter = 'geral';
 let currentView = 'home';
+let sortKey = 'padrao';
+let filt = { banhos:[], min:'', max:'' };
 let homeScrollY = 0;
 let lbState = { product:null, index:0, zoomed:false };
 let ppState = { product:null, index:0, finish:null, qty:1 };
@@ -982,6 +1027,9 @@ function setFilter(key){
   document.querySelectorAll('#menuCategories .menu-item').forEach(b => b.classList.toggle('active', b.dataset.key === key));
   const cat = CATEGORIES.find(c => c.key === key);
   document.getElementById('sectionTitle').textContent = (key === 'geral') ? '' : cat.label; // "Geral" não exibe título
+  sortKey = 'padrao';
+  filt = { banhos:[], min:'', max:'' };
+  updateToolbar();
   renderGrid();
 }
 
@@ -995,9 +1043,9 @@ function renderGrid(){
     grid.innerHTML = `<p class="grid-message">Carregando produtos...</p>`;
     return;
   }
-  const list = currentFilter === 'geral' ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
+  const list = visibleProducts();
   if (list.length === 0){
-    grid.innerHTML = `<p class="grid-message">Nenhum produto encontrado nessa categoria.</p>`;
+    grid.innerHTML = `<p class="grid-message">${activeFilterCount() ? 'Nenhum produto encontrado com esses filtros.' : 'Nenhum produto encontrado nessa categoria.'}</p>`;
     return;
   }
   grid.innerHTML = list.map(p => `
@@ -1012,6 +1060,99 @@ function renderGrid(){
       </div>
     </a>`).join('');
 }
+
+/* ============ ORDENAR E FILTRAR (só dentro de uma categoria) ============ */
+const SORT_OPTIONS = [
+  { key:'padrao',     label:'Padrão' },
+  { key:'preco-asc',  label:'Preço: menor ao maior' },
+  { key:'preco-desc', label:'Preço: maior ao menor' },
+  { key:'az',         label:'A - Z' },
+  { key:'za',         label:'Z - A' },
+  { key:'novos',      label:'Mais novo ao mais antigo' },
+  { key:'antigos',    label:'Mais antigo ao mais novo' },
+];
+const toolbarEl = document.getElementById('toolbar');
+
+function categoryProducts(){
+  return PRODUCTS.filter(p => p.category === currentFilter);
+}
+function activeFilterCount(){
+  if (currentFilter === 'geral') return 0;
+  return filt.banhos.length + (String(filt.min).trim() ? 1 : 0) + (String(filt.max).trim() ? 1 : 0);
+}
+function toNum(v){ const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+
+function visibleProducts(){
+  if (currentFilter === 'geral') return PRODUCTS.slice();
+  let list = categoryProducts();                       // a ordem da planilha é a ordem "padrão"
+  if (filt.banhos.length) list = list.filter(p => p.finishes.some(f => filt.banhos.includes(f)));
+  const min = toNum(filt.min), max = toNum(filt.max);
+  if (min !== null) list = list.filter(p => p.price >= min);
+  if (max !== null) list = list.filter(p => p.price <= max);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
+  if (sortKey === 'preco-asc')  list.sort((a, b) => a.price - b.price);
+  if (sortKey === 'preco-desc') list.sort((a, b) => b.price - a.price);
+  if (sortKey === 'az') list.sort(byName);
+  if (sortKey === 'za') list.sort((a, b) => byName(b, a));
+  if (sortKey === 'novos') list.reverse();             // a última linha do CSV é o produto mais novo
+  return list;                                         // 'antigos' = ordem da planilha
+}
+
+function updateToolbar(){
+  toolbarEl.hidden = currentFilter === 'geral';
+  const n = activeFilterCount();
+  document.getElementById('filterBtnLabel').textContent = n ? `Filtrar (${n})` : 'Filtrar';
+}
+
+function openPanel(which){
+  document.getElementById(which === 'sort' ? 'sortDrawer' : 'filterDrawer').classList.add('open');
+  document.getElementById('panelOverlay').classList.add('open');
+}
+
+function renderSortPanel(){
+  document.getElementById('sortBody').innerHTML = SORT_OPTIONS.map(o => `
+    <label class="opt-row"><input type="radio" name="sortopt" value="${o.key}" ${o.key===sortKey?'checked':''}> ${o.label}</label>`).join('');
+}
+function renderFilterPanel(){
+  const list = categoryProducts();
+  const banhos = [...new Set(list.flatMap(p => p.finishes))];
+  const prices = list.map(p => p.price);
+  const lo = prices.length ? Math.floor(Math.min(...prices)) : '';
+  const hi = prices.length ? Math.ceil(Math.max(...prices)) : '';
+  document.getElementById('filterBody').innerHTML = `
+    <div class="panel-title">Banho</div>
+    ${banhos.map(b => `<label class="opt-row"><input type="checkbox" data-banho="${esc(b)}" ${filt.banhos.includes(b)?'checked':''}> ${esc(b)}</label>`).join('')}
+    <div class="panel-title">Preço</div>
+    <div class="price-range">
+      <label>De<input type="text" inputmode="decimal" class="text-input" id="priceMin" value="${esc(filt.min)}" placeholder="${lo}"></label>
+      <label>Até<input type="text" inputmode="decimal" class="text-input" id="priceMax" value="${esc(filt.max)}" placeholder="${hi}"></label>
+    </div>`;
+}
+function applyFilters(){ updateToolbar(); renderGrid(); }
+
+document.getElementById('sortBtn').addEventListener('click', () => { renderSortPanel(); openPanel('sort'); });
+document.getElementById('filterBtn').addEventListener('click', () => { renderFilterPanel(); openPanel('filter'); });
+document.getElementById('sortBody').addEventListener('change', (e) => {
+  if (e.target.name !== 'sortopt') return;
+  sortKey = e.target.value;
+  applyFilters();
+  closeOverlay('panels');
+});
+document.getElementById('filterBody').addEventListener('change', (e) => {
+  if (e.target.dataset.banho !== undefined){
+    const b = e.target.dataset.banho;
+    filt.banhos = e.target.checked ? [...filt.banhos, b] : filt.banhos.filter(x => x !== b);
+  }
+  if (e.target.id === 'priceMin') filt.min = e.target.value.trim();
+  if (e.target.id === 'priceMax') filt.max = e.target.value.trim();
+  applyFilters();
+});
+document.getElementById('filterClearBtn').addEventListener('click', () => {
+  filt = { banhos:[], min:'', max:'' };
+  renderFilterPanel();
+  applyFilters();
+});
+document.getElementById('panelOverlay').addEventListener('click', () => closeOverlay('panels'));
 
 /* ============ PÁGINA DO PRODUTO ============ */
 function renderProductPage(){
@@ -1495,6 +1636,9 @@ document.getElementById('contactWhatsapp').href =
 function closeOverlay(which){
   if (which === 'lightbox') document.getElementById('lightboxOverlay').classList.remove('open');
   if (which === 'purchase') document.getElementById('purchaseOverlay').classList.remove('open');
+  if (which === 'panels'){
+    ['sortDrawer','filterDrawer','panelOverlay'].forEach(id => document.getElementById(id).classList.remove('open'));
+  }
   if (which === 'drawer'){
     document.getElementById('drawerOverlay').classList.remove('open');
     document.getElementById('cartDrawer').classList.remove('open');
@@ -1517,6 +1661,7 @@ document.addEventListener('keydown', (e) => {
     closeOverlay('lightbox');
     closeOverlay('purchase');
     closeOverlay('drawer');
+    closeOverlay('panels');
     closeMenu();
   }
 });

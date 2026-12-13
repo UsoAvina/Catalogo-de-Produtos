@@ -7,6 +7,13 @@ descrição da mudança.
 
 ---
 
+**V31** — 13/12/2026
+Dentro de cada categoria (Brinco, Colar, Pulseira, Anel) aparecem os
+botões "Ordenar" e "Filtrar", que abrem gavetas laterais. Ordenar: padrão,
+preço (menor/maior), A-Z, Z-A, mais novo/mais antigo (pela ordem do
+produtos.csv). Filtrar: banho e preço (de/até). Os filtros zeram ao trocar
+de categoria.
+
 **V30** — 13/12/2026
 Na página do produto, o rótulo "Acabamento" virou "Banho". Corrigido o
 problema dos acentos (ex.: "Zirc�nias"): o site agora lê o produtos.csv
