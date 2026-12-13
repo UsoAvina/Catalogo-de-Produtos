@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V36
+  Versão: V37
   Data: 13/12/2026
-  Última mudança: preço no Pix e em 3x na página do produto.
+  Última mudança: preços no CSV aceitos no formato brasileiro.
 -->
 <html lang="pt-BR">
 <head>
@@ -899,7 +899,7 @@ function productSVG(category, variantIndex){
    3) Edite o arquivo "produtos.csv" (abre no Excel/Google Sheets) e
       adicione uma linha por produto com as colunas:
       tag;nome;preco;preco_pix;parcela_3x;disponivel;acabamentos;descricao
-      - preco: use ponto decimal, ex: 129.90
+      - preco, preco_pix, parcela_3x: ex: 129,90 (também aceita 129.90 e R$ 129,90)
       - disponivel: sim ou nao
       - banho (ou acabamentos): lista separada por vírgula, ex: Dourado,Prata,Ouro Rosé
       - descricao: texto da página do produto (opcional). Use | para quebrar
@@ -1127,7 +1127,15 @@ function activeFilterCount(){
   if (currentFilter === 'geral') return 0;
   return filt.banhos.length + (String(filt.min).trim() ? 1 : 0) + (String(filt.max).trim() ? 1 : 0);
 }
-function toNum(v){ const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+// Aceita 69,99 | 69.99 | R$ 69,99 | 1.234,56 | 1,234.56
+function toNum(v){
+  let s = String(v).replace(/[^\d.,-]/g, '');
+  const virgula = s.lastIndexOf(','), ponto = s.lastIndexOf('.');
+  if (virgula > ponto) s = s.replace(/\./g, '').replace(',', '.'); // vírgula é o decimal
+  else s = s.replace(/,/g, '');                                    // ponto é o decimal
+  const n = parseFloat(s);
+  return isNaN(n) ? null : n;
+}
 
 function visibleProducts(){
   if (currentFilter === 'geral') return PRODUCTS.slice();

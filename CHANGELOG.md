@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V37** — 13/12/2026
+Os preços do produtos.csv podem ser escritos com vírgula (69,99), ponto
+(69.99) ou com R$. A planilha passou a usar vírgula.
+
 **V36** — 13/12/2026
 A página do produto mostra o preço normal, o preço no Pix (5% de desconto)
 e a parcela em 3x no crédito. O produtos.csv ganhou as colunas preco_pix e
