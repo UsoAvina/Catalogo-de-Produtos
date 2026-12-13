@@ -7,6 +7,11 @@ descrição da mudança.
 
 ---
 
+**V34** — 13/12/2026
+Nova logo da Avina no cabeçalho, recortada, com fundo transparente e na
+cor marrom da paleta (#352B28). O favicon e o ícone de tela inicial não
+foram alterados.
+
 **V33** — 13/12/2026
 Removida a seção escura "Fale com a Avina" (os contatos ficam no rodapé;
 o botão "Contatos" do menu e "Fale conosco" rolam até o rodapé). Ícone do
