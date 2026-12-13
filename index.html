@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V35
+  Versão: V36
   Data: 13/12/2026
-  Última mudança: código do produto na página e na mensagem do WhatsApp.
+  Última mudança: preço no Pix e em 3x na página do produto.
 -->
 <html lang="pt-BR">
 <head>
@@ -584,6 +584,11 @@
   .opt-row input{ width:18px; height:18px; accent-color:var(--brown-dark); margin:0; cursor:pointer; }
   .panel-title{ font-size:1rem; font-weight:600; margin:22px 0 6px; color:var(--brown-dark); }
   .panel-title:first-child{ margin-top:6px; }
+  .pp-pix{ font-size:1.15rem; color:var(--brown-mid); margin:4px 0 12px; }
+  .pp-pix strong, .pp-installments, .pp-discount em{ color:#2f8784; font-style:normal; }
+  .pp-pix strong{ font-size:1.35rem; }
+  .pp-installments, .pp-discount{ font-size:0.98rem; margin-bottom:6px; }
+  .pp-discount{ color:var(--brown-mid); }
   .price-range{ display:flex; gap:12px; margin-top:10px; }
   .price-range label{ flex:1; font-size:0.85rem; color:var(--brown-mid); }
   .price-range input{ width:100%; margin-top:6px; }
@@ -893,7 +898,7 @@ function productSVG(category, variantIndex){
       Pode ter 1 até 8 fotos por produto, o site descobre sozinho.
    3) Edite o arquivo "produtos.csv" (abre no Excel/Google Sheets) e
       adicione uma linha por produto com as colunas:
-      tag;nome;preco;disponivel;acabamentos;descricao
+      tag;nome;preco;preco_pix;parcela_3x;disponivel;acabamentos;descricao
       - preco: use ponto decimal, ex: 129.90
       - disponivel: sim ou nao
       - banho (ou acabamentos): lista separada por vírgula, ex: Dourado,Prata,Ouro Rosé
@@ -999,7 +1004,10 @@ async function buildProductFromRow(row, index){
     tag,
     category,
     name: row.nome || tag,
-    price: parseFloat(String(row.preco || '0').replace(',', '.')) || 0,
+    price: toNum(row.preco || 0) || 0,
+    // Pix e parcela vêm do CSV; se a célula estiver vazia, o site calcula sozinho
+    pixPrice: toNum(row.preco_pix || '') ?? Math.round((toNum(row.preco || 0) || 0) * 95) / 100,
+    installment: toNum(row.parcela_3x || '') ?? Math.round((toNum(row.preco || 0) || 0) / 3 * 100) / 100,
     available: isAvailableValue(row.disponivel),
     finishes: finishes.length ? finishes : FINISHES,
     description: (row.descricao || '').trim(),
@@ -1219,6 +1227,9 @@ function renderProductPage(){
         <h1 class="pp-name">${esc(p.name)}</h1>
         <div style="font-size:0.85rem; color:var(--brown-mid); margin:0 0 10px;">Código: ${esc(p.tag)}</div>
         <div class="pp-price">${money(p.price)}</div>
+        <div class="pp-pix"><strong>${money(p.pixPrice)}</strong> <span>com Pix</span></div>
+        <div class="pp-installments">3x de ${money(p.installment)} ${p.installment * 3 <= p.price + 0.02 ? 'sem juros ' : ''}no crédito</div>
+        <div class="pp-discount"><em>5% de desconto</em> pagando com Pix</div>
         ${p.available ? `
         <div class="field">
           <label>Banho: <span style="font-weight:400;">${esc(finish)}</span></label>

@@ -7,6 +7,11 @@ descrição da mudança.
 
 ---
 
+**V36** — 13/12/2026
+A página do produto mostra o preço normal, o preço no Pix (5% de desconto)
+e a parcela em 3x no crédito. O produtos.csv ganhou as colunas preco_pix e
+parcela_3x (se vazias, o site calcula).
+
 **V35** — 13/12/2026
 A página do produto agora mostra o código (ex.: BR-01). Na mensagem do
 pedido pelo WhatsApp, o código aparece entre parênteses no lugar do banho.

@@ -1,51 +1,51 @@
-tag;nome;preco;disponivel;acabamentos;descricao
-BR-01;Brinco Pendurado com Zircônias;58.99;sim;Ouro 18k;Altura: 2cm  |  Largura: 0,4cm
-BR-02;Brinco Pendurado com Zircônias;69.99;sim;Prata 925;Altura: 2cm  |  Largura: 0,4cm
-BR-03;Brinco Retangular com Mini Zircônias;69.99;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,9cm
-BR-04;Brinco Retangular com Mini Zircônias;58.100;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,9cm
-BR-05;Ponto de Luz Redondo Pequeno;69.99;sim;Ouro 18k;6mm de diâmetro
-BR-06;Ponto de Luz Redondo Pequeno;69.99;sim;Prata 925;6mm de diâmetro
-BR-07;Ponto de Luz Redondo Grande;58.100;sim;Ouro 18k;8mm de diâmetro
-BR-08;Ponto de Luz Redondo Grande;69.99;sim;Prata 925;8mm de diâmetro
-BR-09;Brinco Canutilho com Zircônia;69.99;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
-BR-10;Brinco Canutilho com Zircônia;58.101;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
-BR-11;Brinco Argola Click Lisa;69.99;sim;Ouro 18k;1,2cm de diâmetro
-BR-12;Brinco Argola Click Lisa;69.99;sim;Prata 925;1,2cm de diâmetro
-BR-13;Brinco Ponto de Luz Caixa Alta;58.101;sim;Ouro 18k;0,5cm de diâmetro
-BR-14;Brinco Ponto de Luz Caixa Alta;69.99;sim;Prata 925;0,5cm de diâmetro
-BR-15;Brinco Ponto de Luz Oval Grande;69.99;sim;Ouro 18k;Altura: 1,0cm  |  Largura: 0,7cm
-BR-16;Brinco Ponto de Luz Oval Grande;58.102;sim;Prata 925;Altura: 1,0cm  |  Largura: 0,7cm
-BR-17;Brinco Ponto de Luz Oval Médio;69.99;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,6cm
-BR-18;Brinco Ponto de Luz Oval Médio;69.99;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,6cm
-BR-19;Brinco Ponto de Luz Oval Pequeno;58.102;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 0,5cm
-BR-20;Brinco Ponto de Luz Oval Pequeno;69.99;sim;Prata 925;Altura: 0,7cm  |  Largura: 0,5cm
-BR-21;Brinco Ear Cuff com Zircônias;69.99;sim;Ouro 18k;Altura: 0,4cm  |  Largura: 2cm
-BR-22;Brinco Ear Cuff com Zircônias;58.103;sim;Prata 925;Altura: 0,4cm  |  Largura: 2cm
-BR-23;Brinco Ear Cuff Gota;69.99;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm
-BR-24;Brinco Ear Cuff Gota;69.99;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm
-BR-25;Brinco Tubinho Craquelado;58.103;sim;Ouro 18k;Altura: 0,1cm  |  Largura: 1,3cm
-BR-26;Brinco Tubinho Craquelado;69.99;sim;Prata 925;Altura: 0,1cm  |  Largura: 1,3cm
-BR-27;Brinco Redondo Liso;69.99;sim;Ouro 18k;1,1cm de diâmetro
-BR-28;Brinco Redondo Liso;58.104;sim;Prata 925;1,1cm de diâmetro
-BR-29;Brinco Tubinho Redondo Pequeno;69.99;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,4cm
-BR-30;Brinco Tubinho Redondo Pequeno;69.99;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,4cm
-BR-31;Brinco Tubinho Redondo Médio;58.104;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,5cm
-BR-32;Brinco Tubinho Redondo Médio;69.99;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,5cm
-BR-33;Brinco Argola Click com Zircônia;69.99;sim;Ouro 18k;1,3cm de diâmetro
-BR-34;Brinco Argola Click com Zircônia;58.105;sim;Prata 925;1,3cm de diâmetro
-CL-01;Choker Fita Laminada;69.99;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 2mm
-CL-02;Choker Fita Laminada;69.99;sim;Prata 925;Comprimento: 45cm  |  Espessura: 2mm
-CL-03;Choker Cartier com Zircônia Quadrada;58.105;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
-CL-04;Choker Cartier com Zircônia Quadrada;69.99;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
-CL-05;Colar Ponto de Luz Mini;69.99;sim;Ouro 18k;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
-CL-06;Colar Ponto de Luz Mini;58.106;sim;Prata 925;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
-CL-07;Choker Riviera Zircônia Navete;69.99;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm
-CL-08;Choker Riviera Zircônia Navete;69.99;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm
-PL-01;Pulseira Cartier ;58.106;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
-PL-02;Pulseira Cartier ;69.99;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
-PL-03;Pulseira Fita Laminada;69.99;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
-PL-04;Pulseira Fita Laminada;58.107;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
-PL-05;Pulseira Riviera Zircônia Navete;69.99;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
-PL-06;Pulseira Riviera Zircônia Navete;69.99;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
-PL-07;Pulseira Elo Retangular;58.107;sim;Ouro 18k;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
-PL-08;Pulseira Elo Retangular;69.99;sim;Prata 925;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
+tag;nome;preco;preco_pix;parcela_3x;disponivel;acabamentos;descricao
+BR-01;Brinco Pendurado com Zircônias; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Altura: 2cm  |  Largura: 0,4cm
+BR-02;Brinco Pendurado com Zircônias; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Altura: 2cm  |  Largura: 0,4cm
+BR-03;Brinco Retangular com Mini Zircônias; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,9cm
+BR-04;Brinco Retangular com Mini Zircônias; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,9cm
+BR-05;Ponto de Luz Redondo Pequeno; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;6mm de diâmetro
+BR-06;Ponto de Luz Redondo Pequeno; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;6mm de diâmetro
+BR-07;Ponto de Luz Redondo Grande; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;8mm de diâmetro
+BR-08;Ponto de Luz Redondo Grande; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;8mm de diâmetro
+BR-09;Brinco Canutilho com Zircônia; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
+BR-10;Brinco Canutilho com Zircônia; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm  |  Zircônia: 0,5cm
+BR-11;Brinco Argola Click Lisa; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;1,2cm de diâmetro
+BR-12;Brinco Argola Click Lisa; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;1,2cm de diâmetro
+BR-13;Brinco Ponto de Luz Caixa Alta; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;0,5cm de diâmetro
+BR-14;Brinco Ponto de Luz Caixa Alta; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;0,5cm de diâmetro
+BR-15;Brinco Ponto de Luz Oval Grande; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Altura: 1,0cm  |  Largura: 0,7cm
+BR-16;Brinco Ponto de Luz Oval Grande; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Altura: 1,0cm  |  Largura: 0,7cm
+BR-17;Brinco Ponto de Luz Oval Médio; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Altura: 0,8cm  |  Largura: 0,6cm
+BR-18;Brinco Ponto de Luz Oval Médio; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Altura: 0,8cm  |  Largura: 0,6cm
+BR-19;Brinco Ponto de Luz Oval Pequeno; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 0,5cm
+BR-20;Brinco Ponto de Luz Oval Pequeno; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 0,5cm
+BR-21;Brinco Ear Cuff com Zircônias; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Altura: 0,4cm  |  Largura: 2cm
+BR-22;Brinco Ear Cuff com Zircônias; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Altura: 0,4cm  |  Largura: 2cm
+BR-23;Brinco Ear Cuff Gota; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Altura: 0,7cm  |  Largura: 1,5cm
+BR-24;Brinco Ear Cuff Gota; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Altura: 0,7cm  |  Largura: 1,5cm
+BR-25;Brinco Tubinho Craquelado; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Altura: 0,1cm  |  Largura: 1,3cm
+BR-26;Brinco Tubinho Craquelado; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Altura: 0,1cm  |  Largura: 1,3cm
+BR-27;Brinco Redondo Liso; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;1,1cm de diâmetro
+BR-28;Brinco Redondo Liso; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;1,1cm de diâmetro
+BR-29;Brinco Tubinho Redondo Pequeno; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,4cm
+BR-30;Brinco Tubinho Redondo Pequeno; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,4cm
+BR-31;Brinco Tubinho Redondo Médio; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Altura: 0,2cm  |  Largura: 0,5cm
+BR-32;Brinco Tubinho Redondo Médio; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Altura: 0,2cm  |  Largura: 0,5cm
+BR-33;Brinco Argola Click com Zircônia; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;1,3cm de diâmetro
+BR-34;Brinco Argola Click com Zircônia; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;1,3cm de diâmetro
+CL-01;Choker Fita Laminada; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 2mm
+CL-02;Choker Fita Laminada; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 2mm
+CL-03;Choker Cartier com Zircônia Quadrada; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
+CL-04;Choker Cartier com Zircônia Quadrada; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm  |  Zircônia: 0,5cm
+CL-05;Colar Ponto de Luz Mini; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
+CL-06;Colar Ponto de Luz Mini; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Comprimento: 46,5cm  |  Espessura: 1mm  |  Zircônia: 0,5cm
+CL-07;Choker Riviera Zircônia Navete; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Comprimento: 45cm  |  Espessura: 3mm
+CL-08;Choker Riviera Zircônia Navete; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Comprimento: 45cm  |  Espessura: 3mm
+PL-01;Pulseira Cartier ; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-02;Pulseira Cartier ; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-03;Pulseira Fita Laminada; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
+PL-04;Pulseira Fita Laminada; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 2mm
+PL-05;Pulseira Riviera Zircônia Navete; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Ouro 18k;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-06;Pulseira Riviera Zircônia Navete; R$ 73,99 ; R$ 70,29 ; R$ 24,66 ;sim;Prata 925;Comprimento: 16cm + 5cm de extensor  |  Espessura: 3mm
+PL-07;Pulseira Elo Retangular; R$ 58,99 ; R$ 56,04 ; R$ 19,66 ;sim;Ouro 18k;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
+PL-08;Pulseira Elo Retangular; R$ 69,99 ; R$ 66,49 ; R$ 23,33 ;sim;Prata 925;Comprimento: 17cm + 5cm de extensor  |  Espessura: 3mm
