@@ -7,6 +7,11 @@ descrição da mudança.
 
 ---
 
+**V38** — 14/12/2026
+Removido o quadrado com o nome do banho na página do produto. Preço da
+página inicial em marrom escuro. Texto sobre o banho (ouro ou prata) após a
+descrição.
+
 **V37** — 13/12/2026
 Os preços do produtos.csv podem ser escritos com vírgula (69,99), ponto
 (69.99) ou com R$. A planilha passou a usar vírgula.

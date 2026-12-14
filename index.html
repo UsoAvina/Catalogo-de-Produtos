@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V37
+  Versão: V38
   Data: 13/12/2026
-  Última mudança: preços no CSV aceitos no formato brasileiro.
+  Última mudança: texto sobre o banho, sem o quadrado do banho, preço mais escuro.
 -->
 <html lang="pt-BR">
 <head>
@@ -234,7 +234,7 @@
     font-family: var(--font);
     font-weight:600;
   }
-  .card-price{ margin-top:6px; color:var(--brown-mid); font-size:1.1rem; }
+  .card-price{ margin-top:6px; color:var(--brown-dark); font-size:1.1rem; }
 
   .card-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; }
   .grid-message{
@@ -1049,6 +1049,11 @@ let sortKey = 'padrao';
 let filt = { banhos:[], min:'', max:'' };
 let homeScrollY = 0;
 let lbState = { product:null, index:0, zoomed:false };
+// Texto exibido após a descrição, conforme o banho do produto
+const BANHO_TEXTOS = {
+  ouro: 'O banho de Ouro 18k da Avina garante uma excelente qualidade e acabamento às nossas semijoias. Além disso, todas as peças são finalizadas com um verniz de proteção e uma base hipoalergênica (sem níquel) para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.',
+  prata: 'O banho de Prata 70 da Avina garante uma excelente qualidade e acabamento às nossas semijoias. Além disso, todas as peças são finalizadas com um verniz de proteção e uma base hipoalergênica (sem níquel) para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.'
+};
 let ppState = { product:null, index:0, finish:null, qty:1 };
 let purchaseState = { stage:'final', product:null, mode:null, order:[], customer:{ nome:'', pagamento:PAYMENT_METHODS[0], entrega:'retirada', celular:'', endereco:'' }, error:'' };
 const cart = []; // { productId, name, price, finish, qty, image }
@@ -1213,6 +1218,7 @@ document.getElementById('panelOverlay').addEventListener('click', () => closeOve
 function renderProductPage(){
   const { product:p, index, finish, qty } = ppState;
   const cat = CATEGORIES.find(c => c.key === p.category);
+  const banhoTexto = /ouro/i.test(finish) ? BANHO_TEXTOS.ouro : /prata/i.test(finish) ? BANHO_TEXTOS.prata : '';
   const desc = esc(p.description).split('|').map(t => t.trim()).filter(Boolean).join('<br>');
 
   productPage.innerHTML = `
@@ -1242,7 +1248,7 @@ function renderProductPage(){
         <div class="field">
           <label>Banho: <span style="font-weight:400;">${esc(finish)}</span></label>
           <div class="swatches">
-            ${p.finishes.map(f => `<button class="swatch ${f===finish?'selected':''}" data-finish="${esc(f)}">${esc(f)}</button>`).join('')}
+            ${p.finishes.length < 2 ? '' : p.finishes.map(f => `<button class="swatch ${f===finish?'selected':''}" data-finish="${esc(f)}">${esc(f)}</button>`).join('')}
           </div>
         </div>
         <div class="pp-buyrow">
@@ -1257,7 +1263,7 @@ function renderProductPage(){
         ` : `<p class="unavailable-label" style="margin-top:22px;">Produto indisponível no momento</p>`}
       </div>
     </div>
-    ${desc ? `<section class="pp-desc"><h2>Descrição</h2><p>${desc}</p></section>` : ''}
+    ${desc || banhoTexto ? `<section class="pp-desc"><h2>Descrição</h2>${desc ? `<p>${desc}</p>` : ''}${banhoTexto ? `<p style="margin-top:16px;">${banhoTexto}</p>` : ''}</section>` : ''}
   `;
 }
 
