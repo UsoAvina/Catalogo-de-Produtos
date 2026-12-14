@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V38
+  Versão: V39
   Data: 13/12/2026
-  Última mudança: texto sobre o banho, sem o quadrado do banho, preço mais escuro.
+  Última mudança: visual mais marcante, menu de categorias e recomendações.
 -->
 <html lang="pt-BR">
 <head>
@@ -614,6 +614,34 @@
   @media (max-width:480px){ .wa-float{ right:16px; bottom:16px; width:54px; height:54px; } }
   @media (max-width:820px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
   @media (max-width:520px){ .foot-grid{ grid-template-columns:1fr; gap:28px; } }
+  /* ---- Mais presença visual (V39) ---- */
+  .cat-nav{ display:none; }
+  .cat-nav button{ background:none; border:0; border-bottom:2px solid transparent; padding:12px 4px; cursor:pointer;
+    font-family:var(--font); font-size:0.95rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--brown-dark); }
+  .cat-nav button:hover{ border-bottom-color:var(--brown-dark); }
+  .card-name{ font-size:1.1rem; font-weight:500; }
+  .card-price{ font-size:1.4rem; font-weight:700; }
+  .card-inst{ font-size:0.9rem; color:var(--brown-dark); margin-top:4px; }
+  .card-buy{ display:inline-block; margin-top:12px; padding:11px 34px; background:var(--brown-dark); color:var(--white); font-weight:600; }
+  .pp-name{ font-size:2.2rem; font-weight:600; }
+  .pp-price{ font-size:2.3rem; font-weight:700; }
+  .pp-pix strong{ font-size:1.7rem; }
+  .pp-installments, .pp-discount{ font-size:1.1rem; }
+  .pp-buyrow .btn, .pp-cartbtn{ padding-top:17px; padding-bottom:17px; font-size:1.05rem; font-weight:600; }
+  .pp-desc h2{ font-size:1.35rem; }
+  .pp-desc p{ font-size:1.05rem; }
+  .related{ margin-top:64px; }
+  .related h2{ font-size:1.7rem; font-weight:600; margin:0 0 24px; color:var(--brown-dark); }
+  .related-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+  .related-grid .card{ text-decoration:none; }
+  @media (max-width:900px){ .related-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; }
+    .related .card-name{ font-size:0.95rem; } .related .card-buy{ padding:10px 22px; } }
+  @media (min-width:900px){
+    .cat-nav{ display:flex; justify-content:center; gap:44px; border-top:1px solid var(--line); }
+    .product-page{ max-width:1320px; }
+    .logo-img{ height:58px; }
+    .pp-crumbs{ font-size:0.95rem; }
+  }
 </style>
 </head>
 <body>
@@ -639,6 +667,7 @@
       <span class="cart-count hidden" id="cartCount">0</span>
     </button>
   </div>
+  <nav class="cat-nav" id="catNav" aria-label="Categorias"></nav>
   <div class="header-strip"></div>
 </header>
 
@@ -1100,7 +1129,11 @@ function renderGrid(){
     grid.innerHTML = `<p class="grid-message">${activeFilterCount() ? 'Nenhum produto encontrado com esses filtros.' : 'Nenhum produto encontrado nessa categoria.'}</p>`;
     return;
   }
-  grid.innerHTML = list.map(p => `
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+
+function cardHTML(p){
+  return `
     <a class="card" href="#/produto/${encodeURIComponent(p.tag)}">
       <div class="photo-wrap">
         <img src="${p.images[0]}" alt="${esc(p.name)}">
@@ -1109,8 +1142,19 @@ function renderGrid(){
       <div class="card-info">
         <p class="card-name serif">${esc(p.name)}</p>
         <div class="card-price">${money(p.price)}</div>
+        <div class="card-inst">3x de ${money(p.installment)}${p.installment * 3 <= p.price + 0.02 ? ' sem juros' : ''}</div>
+        <span class="card-buy">${p.available ? 'Comprar' : 'Ver peça'}</span>
       </div>
-    </a>`).join('');
+    </a>`;
+}
+
+// Semelhantes: mesma categoria; prioriza mesmo banho, com foto e preço próximo
+function relatedHTML(p){
+  const nota = o => (o.finishes[0] === p.finishes[0] ? 2 : 0) + (o.images[0].startsWith('data:') ? 0 : 4);
+  const list = PRODUCTS.filter(o => o.tag !== p.tag && o.category === p.category && o.available)
+    .sort((a, b) => nota(b) - nota(a) || Math.abs(a.price - p.price) - Math.abs(b.price - p.price))
+    .slice(0, 4);
+  return list.length ? `<section class="related"><h2>Você também vai amar</h2><div class="related-grid">${list.map(cardHTML).join('')}</div></section>` : '';
 }
 
 /* ============ ORDENAR E FILTRAR (só dentro de uma categoria) ============ */
@@ -1264,6 +1308,7 @@ function renderProductPage(){
       </div>
     </div>
     ${desc || banhoTexto ? `<section class="pp-desc"><h2>Descrição</h2>${desc ? `<p>${desc}</p>` : ''}${banhoTexto ? `<p style="margin-top:16px;">${banhoTexto}</p>` : ''}</section>` : ''}
+    ${relatedHTML(p)}
   `;
 }
 
@@ -1329,6 +1374,13 @@ function goHome(){
   else window.scrollTo({ top:0, behavior:'smooth' });
 }
 document.querySelector('.logo').addEventListener('click', () => { setFilter('geral'); goHome(); });
+
+const catNav = document.getElementById('catNav');
+catNav.innerHTML = CATEGORIES.map(c => `<button data-nav="${c.key}">${c.key === 'geral' ? 'Todos' : c.label}</button>`).join('');
+catNav.addEventListener('click', e => {
+  const b = e.target.closest('[data-nav]');
+  if (b){ setFilter(b.dataset.nav); goHome(); window.scrollTo(0, 0); }
+});
 
 async function init(){
   renderGrid(); // mostra "Carregando produtos..." enquanto busca

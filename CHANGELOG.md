@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V39** — 14/12/2026
+Textos, preços e botões maiores; menu de categorias no computador; cartões
+com parcela e botão Comprar; recomendações na página do produto.
+
 **V38** — 14/12/2026
 Removido o quadrado com o nome do banho na página do produto. Preço da
 página inicial em marrom escuro. Texto sobre o banho (ouro ou prata) após a
