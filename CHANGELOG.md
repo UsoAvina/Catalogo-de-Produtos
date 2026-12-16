@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V42** — 15/12/2026
+Página Perguntas frequentes (rodapé) com 16 perguntas numeradas e, abaixo de
+cada produto, as mesmas perguntas em balões que abrem ao clicar.
+
 **V41** — 14/12/2026
 Descrição reorganizada em blocos: texto sobre a peça, detalhes em lista e
 Qualidade & Acabamento, com largura de leitura de 720px.

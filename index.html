@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V41
+  Versão: V42
   Data: 13/12/2026
-  Última mudança: descrição em blocos (texto, detalhes, qualidade).
+  Última mudança: perguntas frequentes (página e produto).
 -->
 <html lang="pt-BR">
 <head>
@@ -671,6 +671,29 @@
   .pp-qual p{ color:#555555; line-height:1.6; }
   .pp-qual strong{ font-weight:600; }
   @media (max-width:900px){ .pp-desc{ margin-top:28px; } .pp-sep{ margin:20px 0; } }
+  /* ---- Perguntas frequentes (V42) ---- */
+  .faq-page{ list-style:none; max-width:760px; margin:28px 0 0; padding:0; }
+  .faq-page li{ margin-bottom:30px; }
+  .faq-q{ font-size:1.1rem; font-weight:700; color:var(--brown-dark); margin:0 0 8px; }
+  .faq-q span{ color:var(--brown-mid); margin-right:4px; }
+  .faq-a{ color:#6b5d54; font-weight:400; line-height:1.65; padding-left:26px; }
+  .faq-a p{ margin:0 0 8px; } .faq-a ul{ margin:0; padding-left:20px; } .faq-a li{ margin-bottom:6px; }
+  .faq-a strong{ font-weight:600; color:var(--brown-dark); }
+  .faq-acc{ max-width:820px; margin:64px 0 0; }
+  .faq-acc h2{ font-size:1.7rem; font-weight:600; margin:0 0 20px; color:var(--brown-dark); }
+  .faq-item{ margin-bottom:10px; }
+  .faq-bubble{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; text-align:left; cursor:pointer;
+    background:var(--white); color:var(--brown-dark); border:1px solid var(--line); border-radius:28px; padding:15px 22px;
+    font-size:1rem; font-weight:600; }
+  .faq-bubble:hover, .faq-item.open .faq-bubble{ border-color:var(--brown-dark); }
+  .faq-chev{ flex:none; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s; margin-bottom:3px; }
+  .faq-item.open .faq-chev{ transform:rotate(-135deg); margin-bottom:-3px; }
+  .faq-answer{ margin:8px 8px 6px; padding:16px 20px; background:var(--white); border:1px solid var(--line); border-radius:14px;
+    color:#555555; line-height:1.65; font-size:0.98rem; }
+  .faq-answer[hidden]{ display:none; }
+  .faq-answer p{ margin:0 0 8px; } .faq-answer p:last-child{ margin:0; }
+  .faq-answer ul{ margin:0; padding-left:20px; } .faq-answer li{ margin-bottom:6px; }
+  .faq-answer strong{ font-weight:600; color:var(--brown-dark); }
 </style>
 </head>
 <body>
@@ -1360,6 +1383,7 @@ function renderProductPage(){
     </div>
     ${descricaoHTML}
     ${relatedHTML(p)}
+    ${faqAccordionHTML()}
   `;
 }
 
@@ -1377,6 +1401,47 @@ productPage.addEventListener('click', (e) => {
 });
 
 /* Páginas informativas do rodapé. Escreva o texto em "text" (use | para quebrar linha). */
+const FAQ_ITEMS = [
+  { q: "As peças são joias maciças ou semijoias?", a: "Nossas peças são semijoias de alta qualidade. Elas possuem uma base metálica nobre e recebem camadas espessas de banho em Ouro 18k ou Prata, além de uma camada final de verniz protetor e base hipoalergênica para garantir brilho intenso e alta durabilidade." },
+  { q: "As semijoias escurecem ou descascam com o tempo?", a: "Com os cuidados adequados, nossas peças mantêm o brilho e a cor por muito tempo. No entanto, por serem peças banhadas, o contato frequente com suor ácido, perfumes, cremes, cloro e água do mar pode acelerar o desgaste natural do banho. Seguindo nossas recomendações de uso e limpeza, suas semijoias permanecerão impecáveis." },
+  { q: "As peças causam alergia? Contêm níquel?", a: "Não. Todas as nossas semijoias são hipoalergênicas e 100% livres de níquel (o principal metal causador de alergias na pele). Além disso, o acabamento em verniz cria uma barreira extra de proteção entre o metal e a sua pele." },
+  { q: "Qual a diferença entre semijoia banhada a Prata e Prata 925 maciça?", a: "A Prata 925 maciça é composta por 92,5% de prata pura em toda a sua estrutura. Já a semijoia banhada a Prata possui uma estrutura interna de outro metal nobre revestida por uma camada de Prata e verniz protetor — o que entrega o mesmo acabamento visual sofisticado por um valor muito mais acessível." },
+  { q: "As pedras das peças são naturais ou zircônias?", a: "Trabalhamos principalmente com zircônias de alta lapidação e cristais selecionados, que oferecem brilho e transparência muito semelhantes aos de pedras preciosas. Quando uma peça possuir pedra natural ou pérola de água doce, essa informação estará destacada na descrição do produto." },
+  { q: "As semijoias possuem garantia? O que ela cobre?", a: "Sim! Oferecemos garantia de 6 meses a partir da data da compra para defeitos de fabricação e problemas no banho (como descascamento precoce sem sinais de mau uso). A garantia não cobre peças quebradas, amassadas, riscadas, perda de pedras por queda ou desgaste causado por contato com produtos químicos." },
+  { q: "Posso tomar banho, entrar na piscina ou no mar usando as peças?", a: "Não recomendamos. O cloro da piscina, o sal da água do mar e os produtos de banho (shampoos, sabonetes e condicionadores) agridem o verniz protetor e reduzem significativamente a vida útil do banho de ouro ou prata." },
+  { q: "Como devo limpar e guardar minhas semijoias?", a: "- Limpeza: Após o uso, passe suavemente uma flanela seca e macia (própria para joias) para remover resíduos de suor e cosméticos. Nunca utilize produtos abrasivos, pastas de dente ou álcool.\n- Armazenamento: Guarde suas peças separadamente em saquinhos individuais ou em um porta-joias forrado, longe da umidade e da luz solar direta, evitando atrito entre elas." },
+  { q: "Posso passar perfume ou creme hidratante usando as semijoias?", a: "O ideal é aplicar perfumes, cremes, protetor solar e sprays de cabelo antes de colocar suas semijoias, aguardando alguns minutos até que a pele absorva completamente o produto." },
+  { q: "Como faço para finalizar meu pedido?", a: "Basta navegar pelo catálogo, escolher suas peças favoritas e adicioná-las à sacola/carrinho. Ao finalizar, você será direcionado para o nosso atendimento no WhatsApp para confirmar o endereço de entrega e calcular o frete, dependendo da modalidade escolhida." },
+  { q: "Quais são as formas de pagamento aceitas?", a: "Aceitamos pagamentos via Pix (com aprovação imediata), Cartão de Crédito (com parcelamento em até 3x sem juros) e Cartão de Débito." },
+  { q: "Qual o prazo de entrega e como acompanho meu pedido?", a: "O prazo de entrega varia de acordo com o seu CEP e a modalidade escolhida (Correios ou transportadora). Assim que o pedido for postado, enviaremos o código de rastreamento por WhatsApp para que você acompanhe cada etapa até a chegada." },
+  { q: "As peças acompanham embalagem para presente?", a: "Sim! Todos os pedidos são enviados em nossa embalagem personalizada, acompanhados de certificado de garantia e dicas de conservação — prontos para presentear ou guardar suas joias com carinho." },
+  { q: "Como sei o tamanho certo de pulseiras ou o comprimento dos colares?", a: "Na descrição de cada produto informamos as medidas exatas (como diâmetro dos brincos e comprimento das correntes em centímetros). Caso tenha dúvida sobre a numeração do seu anel, você pode consultar nosso guia de medidas ou nos chamar no WhatsApp antes de fechar o pedido." },
+  { q: "Comprei e não serviu ou não gostei. Posso trocar ou devolver?", a: "Com certeza. Conforme o Código de Defesa do Consumidor, você tem até 7 dias corridos após o recebimento para solicitar a devolução por arrependimento ou a troca da peça. Para isso, o produto deve estar sem sinais de uso, na embalagem original e acompanhado do certificado de garantia." },
+  { q: "O que faço se minha peça chegar com algum defeito ou avaria no transporte?", a: "Entre em contato com nosso atendimento em até 24 horas após o recebimento enviando uma foto ou vídeo do produto. Faremos a análise imediata e providenciaremos a troca sem custo adicional para você." }
+];
+
+// Resposta: linhas iniciadas por "- " viram lista; o resto vira parágrafo
+function faqAnswerHTML(a){
+  const out = []; let lis = [];
+  const flush = () => { if (lis.length){ out.push(`<ul>${lis.join('')}</ul>`); lis = []; } };
+  a.split('\n').forEach(l => {
+    if (l.startsWith('- ')) lis.push(`<li>${esc(l.slice(2)).replace(/^([^:]{1,30}:)/, '<strong>$1</strong>')}</li>`);
+    else { flush(); out.push(`<p>${esc(l)}</p>`); }
+  });
+  flush(); return out.join('');
+}
+
+const faqOpen = new Set();
+function faqAccordionHTML(){
+  return `<section class="faq-acc"><h2>Perguntas frequentes</h2>${FAQ_ITEMS.map((f, i) => `
+    <div class="faq-item ${faqOpen.has(i) ? 'open' : ''}">
+      <button type="button" class="faq-bubble" data-faq="${i}" aria-expanded="${faqOpen.has(i)}">
+        <span>${esc(f.q)}</span><span class="faq-chev" aria-hidden="true"></span>
+      </button>
+      <div class="faq-answer"${faqOpen.has(i) ? '' : ' hidden'}>${faqAnswerHTML(f.a)}</div>
+    </div>`).join('')}</section>`;
+}
+
 const INFO_PAGES = {
   'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'' },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
@@ -1405,6 +1470,13 @@ function route(){
     renderProductPage();
     setView('product');
     window.scrollTo(0, 0);
+  } else if (info && im[1] === 'perguntas-frequentes'){
+    infoPage.innerHTML = `
+      <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
+      <h1 class="pp-name">${esc(info.title)}</h1>
+      <ol class="faq-page">${FAQ_ITEMS.map((f, i) => `<li><h2 class="faq-q"><span>${i + 1}.</span> ${esc(f.q)}</h2><div class="faq-a">${faqAnswerHTML(f.a)}</div></li>`).join('')}</ol>`;
+    setView('info');
+    window.scrollTo(0, 0);
   } else if (info){
     infoPage.innerHTML = `
       <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
@@ -1431,6 +1503,17 @@ catNav.innerHTML = CATEGORIES.map(c => `<button data-nav="${c.key}">${c.key === 
 catNav.addEventListener('click', e => {
   const b = e.target.closest('[data-nav]');
   if (b){ setFilter(b.dataset.nav); goHome(); window.scrollTo(0, 0); }
+});
+
+productPage.addEventListener('click', e => {
+  const b = e.target.closest('[data-faq]');
+  if (!b) return;
+  const i = Number(b.dataset.faq), item = b.closest('.faq-item');
+  const abrir = !faqOpen.has(i);
+  abrir ? faqOpen.add(i) : faqOpen.delete(i);
+  item.classList.toggle('open', abrir);
+  b.setAttribute('aria-expanded', abrir);
+  item.querySelector('.faq-answer').hidden = !abrir;
 });
 
 async function init(){
