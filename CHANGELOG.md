@@ -7,6 +7,13 @@ descrição da mudança.
 
 ---
 
+**V45** — 15/12/2026
+Política de privacidade sem CPF, Correios e armazenamento local. FAQ de
+prazo de entrega sem Correios.
+
+**V44** — 15/12/2026
+Página Política de privacidade preenchida (7 seções, LGPD).
+
 **V43** — 15/12/2026
 Página Guia de medidas mostra a imagem guia-de-medidas.svg em tamanho
 grande (quase a tela toda no celular).

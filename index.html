@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V43
+  Versão: V45
   Data: 13/12/2026
-  Última mudança: imagem grande no Guia de medidas.
+  Última mudança: privacidade sem CPF, Correios e carrinho salvo; FAQ de entrega.
 -->
 <html lang="pt-BR">
 <head>
@@ -697,6 +697,13 @@
   /* ---- Guia de medidas (V43) ---- */
   .info-img{ display:block; width:min(100%, calc(100vh - 200px), 820px); height:auto; margin:20px auto 40px; }
   @media (max-width:900px){ .info-img{ width:100vw; max-width:none; margin:16px 0 32px calc(50% - 50vw); } }
+  /* ---- Textos legais (V44) ---- */
+  .legal{ max-width:760px; margin:24px 0 48px; color:#555555; line-height:1.7; font-size:1rem; }
+  .legal h2{ font-size:1.05rem; font-weight:700; color:var(--brown-dark); margin:32px 0 10px; letter-spacing:0.02em; }
+  .legal p{ margin:0 0 12px; }
+  .legal ul{ margin:0 0 12px; padding-left:22px; }
+  .legal li{ margin-bottom:8px; }
+  .legal strong{ font-weight:600; color:var(--brown-dark); }
 </style>
 </head>
 <body>
@@ -1416,7 +1423,7 @@ const FAQ_ITEMS = [
   { q: "Posso passar perfume ou creme hidratante usando as semijoias?", a: "O ideal é aplicar perfumes, cremes, protetor solar e sprays de cabelo antes de colocar suas semijoias, aguardando alguns minutos até que a pele absorva completamente o produto." },
   { q: "Como faço para finalizar meu pedido?", a: "Basta navegar pelo catálogo, escolher suas peças favoritas e adicioná-las à sacola/carrinho. Ao finalizar, você será direcionado para o nosso atendimento no WhatsApp para confirmar o endereço de entrega e calcular o frete, dependendo da modalidade escolhida." },
   { q: "Quais são as formas de pagamento aceitas?", a: "Aceitamos pagamentos via Pix (com aprovação imediata), Cartão de Crédito (com parcelamento em até 3x sem juros) e Cartão de Débito." },
-  { q: "Qual o prazo de entrega e como acompanho meu pedido?", a: "O prazo de entrega varia de acordo com o seu CEP e a modalidade escolhida (Correios ou transportadora). Assim que o pedido for postado, enviaremos o código de rastreamento por WhatsApp para que você acompanhe cada etapa até a chegada." },
+  { q: "Qual o prazo de entrega e como acompanho meu pedido?", a: "O prazo de entrega varia de acordo com o seu CEP e a modalidade escolhida (retirada no local ou entrega via aplicativo 99). Assim que o pedido for enviado, avisaremos você por WhatsApp para acompanhar cada etapa até a chegada." },
   { q: "As peças acompanham embalagem para presente?", a: "Sim! Todos os pedidos são enviados em nossa embalagem personalizada, acompanhados de certificado de garantia e dicas de conservação — prontos para presentear ou guardar suas joias com carinho." },
   { q: "Como sei o tamanho certo de pulseiras ou o comprimento dos colares?", a: "Na descrição de cada produto informamos as medidas exatas (como diâmetro dos brincos e comprimento das correntes em centímetros). Caso tenha dúvida sobre a numeração do seu anel, você pode consultar nosso guia de medidas ou nos chamar no WhatsApp antes de fechar o pedido." },
   { q: "Comprei e não serviu ou não gostei. Posso trocar ou devolver?", a: "Com certeza. Conforme o Código de Defesa do Consumidor, você tem até 7 dias corridos após o recebimento para solicitar a devolução por arrependimento ou a troca da peça. Para isso, o produto deve estar sem sinais de uso, na embalagem original e acompanhado do certificado de garantia." },
@@ -1445,10 +1452,64 @@ function faqAccordionHTML(){
     </div>`).join('')}</section>`;
 }
 
+// Texto legal: "1. TÍTULO" vira subtítulo, "- item" vira lista, o resto vira parágrafo
+const POLITICA_PRIVACIDADE = `A Avina valoriza a privacidade e a segurança dos dados de seus clientes e visitantes. Esta Política de Privacidade explica como coletamos, usamos, armazenamos e protegemos as suas informações pessoais ao navegar em nosso site e utilizar nossos canais de atendimento, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018).
+
+1. QUAIS DADOS COLETAMOS
+Podemos coletar apenas os dados estritamente necessários para processar seus pedidos, tirar dúvidas e melhorar sua experiência de compra:
+- Dados de identificação e contato: Nome completo, telefone/WhatsApp e e-mail.
+- Dados de entrega: Endereço completo, CEP, cidade e estado para cálculo de frete e envio das peças.
+- Dados do pedido: Produtos selecionados na sacola/catálogo, histórico de compras e preferências de atendimento.
+- Dados de navegação: Informações técnicas básicas (como tipo de navegador, dispositivo e páginas acessadas) para garantir o funcionamento correto e a segurança do site.
+
+2. COMO UTILIZAMOS OS SEUS DADOS
+As informações coletadas são utilizadas exclusivamente para:
+- Processar, separar, faturar e enviar os pedidos realizados;
+- Realizar o atendimento ao cliente e finalizar compras via WhatsApp ou outros canais oficiais;
+- Enviar atualizações sobre o status e o acompanhamento da entrega do pedido;
+- Prestar suporte pós-venda, trocas, devoluções e acionamento de garantia;
+- Cumprir obrigações legais, fiscais e regulatórias.
+
+3. COMPARTILHAMENTO DE INFORMAÇÕES
+A Avina não vende, aluga ou comercializa seus dados pessoais com terceiros. Seus dados só são compartilhados quando estritamente necessário para a conclusão da sua compra, como:
+- Serviços de entrega, como o aplicativo 99 (para entrega do pedido no endereço informado);
+- Meios e plataformas de pagamento (para processamento financeiro seguro);
+- Autoridades governamentais, caso haja obrigação legal ou fiscal.
+
+4. ARMAZENAMENTO E SEGURANÇA
+Adotamos medidas técnicas e administrativas adequadas para proteger seus dados pessoais contra acessos não autorizados, perda, alteração ou divulgação indevida. Seus dados são mantidos apenas pelo tempo necessário para cumprir as finalidades para as quais foram coletados ou conforme exigido por lei.
+
+5. COOKIES E TECNOLOGIAS DE NAVEGAÇÃO
+Nosso site pode utilizar cookies essenciais. Você pode gerenciar ou desativar os cookies diretamente nas configurações do seu navegador a qualquer momento.
+
+6. SEUS DIREITOS COMO TITULAR DOS DADOS (LGPD)
+De acordo com a LGPD, você tem o direito de solicitar a qualquer momento:
+- A confirmação da existência de tratamento e o acesso aos seus dados pessoais;
+- A correção de dados incompletos, inexatos ou desatualizados;
+- A exclusão ou bloqueio de dados desnecessários ou tratados em desconformidade com a lei;
+- A revogação do consentimento para comunicações promocionais, caso tenha optado por recebê-las.
+
+7. CONTATO
+Para exercer qualquer um dos seus direitos ou esclarecer dúvidas sobre esta Política de Privacidade, entre em contato conosco através dos nossos canais oficiais:
+
+- E-mail: usoavina@gmail.com
+- WhatsApp: +55 31 99082-0145
+- Responsável: Avina – Itabira/MG`;
+
+function legalHTML(text){
+  const out = []; let lis = [];
+  const flush = () => { if (lis.length){ out.push(`<ul>${lis.join('')}</ul>`); lis = []; } };
+  text.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+    if (l.startsWith('- ')) lis.push(`<li>${esc(l.slice(2)).replace(/^([^:]{1,40}:)/, '<strong>$1</strong>')}</li>`);
+    else { flush(); out.push(/^\d+\.\s+[^a-zà-ú]+$/.test(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l)}</p>`); }
+  });
+  flush(); return out.join('');
+}
+
 const INFO_PAGES = {
   'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'' },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
-  'politica-de-privacidade': { title:'Política de privacidade', text:'' },
+  'politica-de-privacidade': { title:'Política de privacidade', text:'', legal: POLITICA_PRIVACIDADE },
   'guia-de-medidas':         { title:'Guia de medidas',         text:'', image:'guia-de-medidas.svg', alt:'Guia de comprimento de colar: choker, 35, 40, 50, 60 e 80 cm' },
 };
 
@@ -1485,6 +1546,13 @@ function route(){
       <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
       <h1 class="pp-name">${esc(info.title)}</h1>
       <img class="info-img" src="${info.image}" alt="${esc(info.alt || info.title)}">`;
+    setView('info');
+    window.scrollTo(0, 0);
+  } else if (info && info.legal){
+    infoPage.innerHTML = `
+      <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
+      <h1 class="pp-name">${esc(info.title)}</h1>
+      <article class="legal">${legalHTML(info.legal)}</article>`;
     setView('info');
     window.scrollTo(0, 0);
   } else if (info){
