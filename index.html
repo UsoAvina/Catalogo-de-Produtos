@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V46
+  Versão: V47
   Data: 13/12/2026
-  Última mudança: total do pedido muda conforme a forma de pagamento (Pix).
+  Última mudança: política de trocas e devoluções; categoria Anel removida.
 -->
 <html lang="pt-BR">
 <head>
@@ -888,7 +888,6 @@ const CATEGORIES = [
   { key:'brinco', label:'Brinco' },
   { key:'colar', label:'Colar' },
   { key:'pulseira', label:'Pulseiras e braceletes' },
-  { key:'anel', label:'Anel' },
 ];
 
 const FINISHES = ['Dourado','Prata','Ouro Rosé'];
@@ -949,12 +948,6 @@ function productSVG(category, variantIndex){
         <circle cx="55" cy="120" r="6" fill="${accent}" stroke="${stroke}" stroke-width="1.2"/>
       </g>`;
       break;
-    case 'anel':
-      icon = `<g transform="rotate(${rot} 100 120)">
-        <ellipse cx="100" cy="145" rx="30" ry="16" fill="none" stroke="${stroke}" stroke-width="3.5"/>
-        <ellipse cx="100" cy="105" rx="14" ry="11" fill="${accent}" stroke="${stroke}" stroke-width="2"/>
-      </g>`;
-      break;
     case 'conjunto':
       icon = `<g transform="rotate(${rot} 100 120)">
         <path d="M62 60 Q100 118 138 60" fill="none" stroke="${stroke}" stroke-width="2.2"/>
@@ -983,7 +976,7 @@ function productSVG(category, variantIndex){
 /* ============ SISTEMA DE PRODUTOS POR TAG (CSV + FOTOS) ============
    Como atualizar o catálogo (sem mexer no código):
    1) Dê a cada produto uma TAG única no formato PREFIXO-000, ex: CL-001.
-      Prefixos por categoria: BR=Brinco, CL=Colar, PL=Pulseira, AN=Anel.
+      Prefixos por categoria: BR=Brinco, CL=Colar, PL=Pulseira.
    2) Salve as fotos do produto na pasta "fotos/" nomeadas como
       TAG-1.jpg, TAG-2.jpg, TAG-3.jpg... (aceita .jpg, .jpeg, .png, .webp).
       Pode ter 1 até 8 fotos por produto, o site descobre sozinho.
@@ -1007,7 +1000,6 @@ const CATEGORY_BY_PREFIX = {
   BR: 'brinco',
   CL: 'colar',
   PL: 'pulseira',
-  AN: 'anel',
 };
 
 const CSV_FILE = 'produtos.csv';
@@ -1027,8 +1019,6 @@ const FALLBACK_ROWS = [
   { tag:'PL-001', nome:'Pulseira Elos Duplos', preco:'94.90', disponivel:'sim', acabamentos:'Dourado,Prata,Ouro Rosé' },
   { tag:'PL-002', nome:'Bracelete Rígido Liso', preco:'119.90', disponivel:'sim', acabamentos:'Dourado' },
   { tag:'PL-003', nome:'Pulseira Berloques', preco:'84.90', disponivel:'sim', acabamentos:'Prata,Ouro Rosé' },
-  { tag:'AN-001', nome:'Anel Solitário Zircônia', preco:'59.90', disponivel:'sim', acabamentos:'Dourado,Prata,Ouro Rosé' },
-  { tag:'AN-002', nome:'Anel Trio Sobreposto', preco:'69.90', disponivel:'sim', acabamentos:'Dourado' },
 ];
 
 function checkImageExists(url){
@@ -1425,7 +1415,7 @@ const FAQ_ITEMS = [
   { q: "Quais são as formas de pagamento aceitas?", a: "Aceitamos pagamentos via Pix (com aprovação imediata), Cartão de Crédito (com parcelamento em até 3x sem juros) e Cartão de Débito." },
   { q: "Qual o prazo de entrega e como acompanho meu pedido?", a: "O prazo de entrega varia de acordo com o seu CEP e a modalidade escolhida (retirada no local ou entrega via aplicativo 99). Assim que o pedido for enviado, avisaremos você por WhatsApp para acompanhar cada etapa até a chegada." },
   { q: "As peças acompanham embalagem para presente?", a: "Sim! Todos os pedidos são enviados em nossa embalagem personalizada, acompanhados de certificado de garantia e dicas de conservação — prontos para presentear ou guardar suas joias com carinho." },
-  { q: "Como sei o tamanho certo de pulseiras ou o comprimento dos colares?", a: "Na descrição de cada produto informamos as medidas exatas (como diâmetro dos brincos e comprimento das correntes em centímetros). Caso tenha dúvida sobre a numeração do seu anel, você pode consultar nosso guia de medidas ou nos chamar no WhatsApp antes de fechar o pedido." },
+  { q: "Como sei o tamanho certo de pulseiras ou o comprimento dos colares?", a: "Na descrição de cada produto informamos as medidas exatas (como diâmetro dos brincos e comprimento das correntes em centímetros). Em caso de dúvida, você pode consultar nosso guia de medidas ou nos chamar no WhatsApp antes de fechar o pedido." },
   { q: "Comprei e não serviu ou não gostei. Posso trocar ou devolver?", a: "Com certeza. Conforme o Código de Defesa do Consumidor, você tem até 7 dias corridos após o recebimento para solicitar a devolução por arrependimento ou a troca da peça. Para isso, o produto deve estar sem sinais de uso, na embalagem original e acompanhado do certificado de garantia." },
   { q: "O que faço se minha peça chegar com algum defeito ou avaria no transporte?", a: "Entre em contato com nosso atendimento em até 24 horas após o recebimento enviando uma foto ou vídeo do produto. Faremos a análise imediata e providenciaremos a troca sem custo adicional para você." }
 ];
@@ -1500,14 +1490,42 @@ function legalHTML(text){
   const out = []; let lis = [];
   const flush = () => { if (lis.length){ out.push(`<ul>${lis.join('')}</ul>`); lis = []; } };
   text.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
-    if (l.startsWith('- ')) lis.push(`<li>${esc(l.slice(2)).replace(/^([^:]{1,40}:)/, '<strong>$1</strong>')}</li>`);
-    else { flush(); out.push(/^\d+\.\s+[^a-zà-ú]+$/.test(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l)}</p>`); }
+    if (l.startsWith('- ')) lis.push(`<li>${esc(l.slice(2)).replace(/^([^:]{1,60}:)/, '<strong>$1</strong>')}</li>`);
+    else { flush(); out.push(/^\d+\.\s+[^a-zà-ú]+$/.test(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l).replace(/^(ATENÇÃO:)/, '<strong>$1</strong>')}</p>`); }
   });
   flush(); return out.join('');
 }
 
+const TROCAS_DEVOLUCOES = `Na Avina, queremos que você tenha a melhor experiência com as suas semijoias. Caso precise trocar ou devolver alguma peça, seguimos integralmente as diretrizes do Código de Defesa do Consumidor (Lei nº 8.078/1990). Confira abaixo as regras e prazos para cada situação:
+
+1. PRAZOS PARA SOLICITAÇÃO
+O prazo começa a contar a partir da data de entrega do pedido:
+
+- Devolução por Arrependimento ou Insatisfação: Você tem até 7 (sete) dias corridos após o recebimento para solicitar a devolução e o reembolso. A peça não pode apresentar sinais de uso e deve estar em perfeitas condições.
+- Troca (por defeito ou preferência): O prazo também é de até 7 (sete) dias corridos a contar do recebimento do pedido.
+- Importante sobre peças promocionais: Não realizamos trocas de itens adquiridos em promoção, exceto nos casos de defeito de fabricação.
+
+2. COMO SOLICITAR
+Antes de enviar qualquer produto de volta, entre em contato conosco pelo e-mail usoavina@gmail.com ou pelo WhatsApp (31) 99082-0145 informando os dados abaixo:
+
+- Nome completo;
+- Número do pedido e data da compra;
+- Nome ou descrição da peça;
+- Motivo da solicitação (troca, devolução ou defeito).
+
+ATENÇÃO: Nossa equipe responderá em até 48 horas úteis com a autorização e as instruções de postagem. Não envie a peça antes do nosso retorno, pois encomendas sem autorização prévia serão devolvidas ao remetente sem análise.
+
+3. REGRAS DE ENVIO E CUSTOS DE FRETE
+- Embalagem: O produto deve ser encaminhado em sua embalagem original, acompanhado da respectiva declaração de conteúdo (ou nota fiscal).
+- Arrependimento ou Insatisfação: O custo do frete de retorno fica por conta da cliente.
+- Defeito ou Erro no Pedido: Nós arcamos com todos os custos de envio (modalidade PAC com rastreamento). Nota: Não nos responsabilizamos por extravios caso o envio seja feito por conta própria sem seguir nossas instruções.
+- Disponibilidade de Estoque: Nas trocas, enviaremos a nova peça para o endereço original sem custo adicional. Se o modelo escolhido estiver esgotado, você poderá selecionar outra peça de mesmo valor em nosso catálogo.
+
+4. PEDIDO EM DESACORDO OU EMBALAGEM VIOLADA
+Todas as encomendas são enviadas em embalagens devidamente lacradas. Se notar qualquer sinal de violação ou avaria no pacote no momento da entrega, recuse o recebimento e avise-nos imediatamente. Caso receba um item diferente do comprado ou com algum defeito aparente, entre em contato com nossa central em até 7 (sete) dias corridos.`;
+
 const INFO_PAGES = {
-  'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'' },
+  'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'', legal: TROCAS_DEVOLUCOES },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
   'politica-de-privacidade': { title:'Política de privacidade', text:'', legal: POLITICA_PRIVACIDADE },
   'guia-de-medidas':         { title:'Guia de medidas',         text:'', image:'guia-de-medidas.svg', alt:'Guia de comprimento de colar: choker, 35, 40, 50, 60 e 80 cm' },

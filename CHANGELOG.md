@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V47** — 16/12/2026
+Página Trocas e devoluções preenchida. Categoria Anel removida do menu,
+rodapé, filtros e textos.
+
 **V46** — 15/12/2026
 Ao finalizar o pedido, o total muda na hora conforme a forma de pagamento:
 Pix com 5% de desconto, demais formas com o preço normal. A mensagem do
