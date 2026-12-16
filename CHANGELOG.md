@@ -7,6 +7,14 @@ descrição da mudança.
 
 ---
 
+**V41** — 14/12/2026
+Descrição reorganizada em blocos: texto sobre a peça, detalhes em lista e
+Qualidade & Acabamento, com largura de leitura de 720px.
+
+**V40** — 14/12/2026
+Cores mais fortes, menu e rodapé em marrom escuro, descrição ao lado da
+foto com destaques em negrito e lista de informações da compra.
+
 **V39** — 14/12/2026
 Textos, preços e botões maiores; menu de categorias no computador; cartões
 com parcela e botão Comprar; recomendações na página do produto.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V39
+  Versão: V41
   Data: 13/12/2026
-  Última mudança: visual mais marcante, menu de categorias e recomendações.
+  Última mudança: descrição em blocos (texto, detalhes, qualidade).
 -->
 <html lang="pt-BR">
 <head>
@@ -642,6 +642,35 @@
     .logo-img{ height:58px; }
     .pp-crumbs{ font-size:0.95rem; }
   }
+  /* ---- Mais contraste (V40) ---- */
+  :root{ --brown-dark:#2a1d18; --brown-mid:#6b5138; }
+  .cat-nav{ background:var(--brown-dark); border-top:0; }
+  .cat-nav button{ color:var(--cream); }
+  .cat-nav button:hover{ border-bottom-color:var(--tan); }
+  .site-footer{ background:var(--brown-dark); }
+  body{ font-weight:500; }
+  .pp-info .pp-desc{ margin-top:32px; padding-top:24px; }
+  .pp-desc p{ line-height:1.75; }
+  .pp-desc strong{ font-weight:700; }
+  .pp-trust{ list-style:none; padding:20px 0 0; margin:24px 0 0; border-top:1px solid var(--line); }
+  .pp-trust li{ position:relative; padding-left:34px; margin-bottom:16px; font-size:0.92rem; }
+  .pp-trust li::before{ content:"✓"; position:absolute; left:0; top:4px; width:22px; height:22px; border-radius:50%;
+    background:var(--brown-dark); color:var(--cream); font-size:0.8rem; display:flex; align-items:center; justify-content:center; }
+  .pp-trust b{ display:block; font-size:1rem; }
+  /* ---- Descrição em blocos (V41) ---- */
+  .pp-desc{ max-width:720px; margin:40px 0 0; text-align:left; }
+  .pp-desc h2{ margin:0 0 16px; }
+  .pp-desc p{ margin:0 0 12px; font-size:1rem; line-height:1.6; }
+  .pp-desc .pp-sub{ font-size:1rem; font-weight:700; margin:22px 0 10px; color:var(--brown-dark); }
+  .pp-desc .pp-sobre + .pp-sub{ margin-top:20px; }
+  .pp-specs{ margin:0; padding-left:22px; }
+  .pp-specs li{ font-size:1rem; line-height:1.6; margin-bottom:6px; }
+  .pp-specs li strong{ font-weight:600; }
+  .pp-sep{ border:0; border-top:1px solid var(--line); margin:24px 0; }
+  .pp-qual .pp-sub{ font-size:0.95rem; margin-top:0; }
+  .pp-qual p{ color:#555555; line-height:1.6; }
+  .pp-qual strong{ font-weight:600; }
+  @media (max-width:900px){ .pp-desc{ margin-top:28px; } .pp-sep{ margin:20px 0; } }
 </style>
 </head>
 <body>
@@ -1080,8 +1109,8 @@ let homeScrollY = 0;
 let lbState = { product:null, index:0, zoomed:false };
 // Texto exibido após a descrição, conforme o banho do produto
 const BANHO_TEXTOS = {
-  ouro: 'O banho de Ouro 18k da Avina garante uma excelente qualidade e acabamento às nossas semijoias. Além disso, todas as peças são finalizadas com um verniz de proteção e uma base hipoalergênica (sem níquel) para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.',
-  prata: 'O banho de Prata 70 da Avina garante uma excelente qualidade e acabamento às nossas semijoias. Além disso, todas as peças são finalizadas com um verniz de proteção e uma base hipoalergênica (sem níquel) para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.'
+  ouro: 'O banho de Ouro 18k da Avina garante uma <strong>excelente qualidade e acabamento</strong> às nossas semijoias. Além disso, todas as peças são finalizadas com um <strong>verniz de proteção</strong> e uma <strong>base hipoalergênica (sem níquel)</strong> para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.',
+  prata: 'O banho de Prata 70 da Avina garante uma <strong>excelente qualidade e acabamento</strong> às nossas semijoias. Além disso, todas as peças são finalizadas com um <strong>verniz de proteção</strong> e uma <strong>base hipoalergênica (sem níquel)</strong> para impedir o desenvolvimento de alergias e aumentar durabilidade e qualidade de cada peça.'
 };
 let ppState = { product:null, index:0, finish:null, qty:1 };
 let purchaseState = { stage:'final', product:null, mode:null, order:[], customer:{ nome:'', pagamento:PAYMENT_METHODS[0], entrega:'retirada', celular:'', endereco:'' }, error:'' };
@@ -1263,7 +1292,24 @@ function renderProductPage(){
   const { product:p, index, finish, qty } = ppState;
   const cat = CATEGORIES.find(c => c.key === p.category);
   const banhoTexto = /ouro/i.test(finish) ? BANHO_TEXTOS.ouro : /prata/i.test(finish) ? BANHO_TEXTOS.prata : '';
-  const desc = esc(p.description).split('|').map(t => t.trim()).filter(Boolean).join('<br>');
+  // Descrição: "Rótulo: valor" vira especificação; o restante vira texto sobre a peça
+  const partes = String(p.description || '').split('|').map(s => s.trim()).filter(Boolean);
+  const specs = partes.filter(s => /^[^:]{1,40}:\s*\S/.test(s));
+  const sobre = partes.filter(s => !specs.includes(s));
+  const descricaoHTML = (sobre.length || specs.length || banhoTexto) ? `
+    <section class="pp-desc">
+      <h2>Descrição</h2>
+      ${sobre.length ? `<div class="pp-sobre">${sobre.map(s => `<p>${esc(s)}</p>`).join('')}</div>` : ''}
+      ${specs.length ? `
+        <h3 class="pp-sub">Detalhes da peça</h3>
+        <ul class="pp-specs">${specs.map(s => `<li>${esc(s).replace(/^([^:]+:)/, '<strong>$1</strong>')}</li>`).join('')}</ul>` : ''}
+      ${banhoTexto ? `
+        ${specs.length || sobre.length ? '<hr class="pp-sep">' : ''}
+        <div class="pp-qual">
+          <h3 class="pp-sub">Qualidade &amp; Acabamento</h3>
+          <p>${banhoTexto}</p>
+        </div>` : ''}
+    </section>` : '';
 
   productPage.innerHTML = `
     <nav class="pp-crumbs" aria-label="Você está aqui">
@@ -1305,9 +1351,14 @@ function renderProductPage(){
         </div>
         <button class="btn pp-cartbtn" data-pp-cart>Adicionar ao Carrinho</button>
         ` : `<p class="unavailable-label" style="margin-top:22px;">Produto indisponível no momento</p>`}
+        <ul class="pp-trust">
+          <li><b>Hipoalergênico</b>Base sem níquel e verniz de proteção</li>
+          <li><b>Entrega</b>Retirada no local ou envio via aplicativo 99</li>
+          <li><b>Pedido pelo WhatsApp</b>Atendimento direto com a Avina</li>
+        </ul>
       </div>
     </div>
-    ${desc || banhoTexto ? `<section class="pp-desc"><h2>Descrição</h2>${desc ? `<p>${desc}</p>` : ''}${banhoTexto ? `<p style="margin-top:16px;">${banhoTexto}</p>` : ''}</section>` : ''}
+    ${descricaoHTML}
     ${relatedHTML(p)}
   `;
 }
