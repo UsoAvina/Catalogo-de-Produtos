@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V43** — 15/12/2026
+Página Guia de medidas mostra a imagem guia-de-medidas.svg em tamanho
+grande (quase a tela toda no celular).
+
 **V42** — 15/12/2026
 Página Perguntas frequentes (rodapé) com 16 perguntas numeradas e, abaixo de
 cada produto, as mesmas perguntas em balões que abrem ao clicar.

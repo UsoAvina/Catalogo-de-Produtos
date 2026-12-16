@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V42
+  Versão: V43
   Data: 13/12/2026
-  Última mudança: perguntas frequentes (página e produto).
+  Última mudança: imagem grande no Guia de medidas.
 -->
 <html lang="pt-BR">
 <head>
@@ -694,6 +694,9 @@
   .faq-answer p{ margin:0 0 8px; } .faq-answer p:last-child{ margin:0; }
   .faq-answer ul{ margin:0; padding-left:20px; } .faq-answer li{ margin-bottom:6px; }
   .faq-answer strong{ font-weight:600; color:var(--brown-dark); }
+  /* ---- Guia de medidas (V43) ---- */
+  .info-img{ display:block; width:min(100%, calc(100vh - 200px), 820px); height:auto; margin:20px auto 40px; }
+  @media (max-width:900px){ .info-img{ width:100vw; max-width:none; margin:16px 0 32px calc(50% - 50vw); } }
 </style>
 </head>
 <body>
@@ -1446,7 +1449,7 @@ const INFO_PAGES = {
   'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'' },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
   'politica-de-privacidade': { title:'Política de privacidade', text:'' },
-  'guia-de-medidas':         { title:'Guia de medidas',         text:'' },
+  'guia-de-medidas':         { title:'Guia de medidas',         text:'', image:'guia-de-medidas.svg', alt:'Guia de comprimento de colar: choker, 35, 40, 50, 60 e 80 cm' },
 };
 
 /* ============ ROTAS (início / produto / informações) ============ */
@@ -1475,6 +1478,13 @@ function route(){
       <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
       <h1 class="pp-name">${esc(info.title)}</h1>
       <ol class="faq-page">${FAQ_ITEMS.map((f, i) => `<li><h2 class="faq-q"><span>${i + 1}.</span> ${esc(f.q)}</h2><div class="faq-a">${faqAnswerHTML(f.a)}</div></li>`).join('')}</ol>`;
+    setView('info');
+    window.scrollTo(0, 0);
+  } else if (info && info.image){
+    infoPage.innerHTML = `
+      <nav class="pp-crumbs" aria-label="Você está aqui"><a href="#/">Início</a><span class="sep">·</span><span>${esc(info.title)}</span></nav>
+      <h1 class="pp-name">${esc(info.title)}</h1>
+      <img class="info-img" src="${info.image}" alt="${esc(info.alt || info.title)}">`;
     setView('info');
     window.scrollTo(0, 0);
   } else if (info){
