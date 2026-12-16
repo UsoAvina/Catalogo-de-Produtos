@@ -7,6 +7,11 @@ descrição da mudança.
 
 ---
 
+**V46** — 15/12/2026
+Ao finalizar o pedido, o total muda na hora conforme a forma de pagamento:
+Pix com 5% de desconto, demais formas com o preço normal. A mensagem do
+WhatsApp usa o mesmo valor.
+
 **V45** — 15/12/2026
 Política de privacidade sem CPF, Correios e armazenamento local. FAQ de
 prazo de entrega sem Correios.

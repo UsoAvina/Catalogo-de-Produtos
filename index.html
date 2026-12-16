@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V45
+  Versão: V46
   Data: 13/12/2026
-  Última mudança: privacidade sem CPF, Correios e carrinho salvo; FAQ de entrega.
+  Última mudança: total do pedido muda conforme a forma de pagamento (Pix).
 -->
 <html lang="pt-BR">
 <head>
@@ -1655,7 +1655,7 @@ const purchaseBody = document.getElementById('purchaseBody');
 function openPurchase(product, finish, qty){
   purchaseState = {
     stage:'final', mode:'buy', product,
-    order: [{ tag: product.tag, name: product.name, finish, qty, price: product.price }],
+    order: [{ tag: product.tag, name: product.name, finish, qty, price: product.price, pixPrice: product.pixPrice }],
     customer: { nome:'', pagamento:PAYMENT_METHODS[0], entrega:'retirada', celular:'', endereco:'' },
     error:'',
   };
@@ -1666,7 +1666,7 @@ function openPurchase(product, finish, qty){
 function openCheckoutFromCart(){
   if (cart.length === 0) return;
   const order = cart.map(item => {
-    return { tag:item.tag, name:item.name, finish:item.finish, qty:item.qty, price:item.price };
+    return { tag:item.tag, name:item.name, finish:item.finish, qty:item.qty, price:item.price, pixPrice:item.pixPrice };
   });
   purchaseState = {
     stage:'final', mode:'cartcheckout', product:null,
@@ -1687,7 +1687,9 @@ function renderPurchase(){
 /* ---- Etapa 2: dados finais do cliente e do pedido ---- */
 function renderPurchaseFinal(){
   const { order, customer, error } = purchaseState;
-  const total = order.reduce((s, i) => s + i.price * i.qty, 0);
+  const isPix = customer.pagamento === 'Pix';
+  const total = orderTotal(order, customer.pagamento);
+  const totalPix = orderTotal(order, 'Pix');
 
   purchaseBody.innerHTML = `
     <h3 class="serif" style="margin:0 0 6px; font-size:1.3rem;">Finalizar pedido</h3>
@@ -1698,7 +1700,7 @@ function renderPurchaseFinal(){
         const opts = item.finish || '';
         return `<div class="order-line">
           <span>${item.qty}x ${item.name}${opts ? ' <span style="color:var(--brown-mid);">(' + opts + ')</span>' : ''}</span>
-          <span class="price">${money(item.price * item.qty)}</span>
+          <span class="price">${money(unitPrice(item, customer.pagamento) * item.qty)}</span>
         </div>`;
       }).join('')}
       <div class="order-total-row">
@@ -1706,6 +1708,7 @@ function renderPurchaseFinal(){
         <span class="price">${money(total)}</span>
       </div>
     </div>
+    <p style="margin:-8px 0 18px; font-size:0.88rem; color:#2f8784; font-weight:600;">${isPix ? '5% de desconto no Pix aplicado.' : `Pagando no Pix: ${money(totalPix)} (5% de desconto).`}</p>
 
     <div class="field">
       <label>Nome do cliente</label>
@@ -1748,7 +1751,7 @@ function renderPurchaseFinal(){
   `;
 
   document.getElementById('fieldNome').addEventListener('input', (e) => { purchaseState.customer.nome = e.target.value; });
-  document.getElementById('fieldPagamento').addEventListener('change', (e) => { purchaseState.customer.pagamento = e.target.value; });
+  document.getElementById('fieldPagamento').addEventListener('change', (e) => { purchaseState.customer.pagamento = e.target.value; renderPurchase(); });
   document.getElementById('fieldCelular').addEventListener('input', (e) => {
     const input = e.target;
     const cursorPos = input.selectionStart;
@@ -1780,9 +1783,13 @@ function renderPurchaseFinal(){
   document.getElementById('checkoutSubmitBtn').addEventListener('click', handleCheckoutSubmit);
 }
 
+// Valor unitário conforme a forma de pagamento (Pix tem desconto)
+const unitPrice = (item, pagamento) => pagamento === 'Pix' ? item.pixPrice : item.price;
+const orderTotal = (order, pagamento) => order.reduce((s, i) => s + unitPrice(i, pagamento) * i.qty, 0);
+
 function buildWhatsAppMessage(order, customer){
   const deliveryLabel = (DELIVERY_METHODS.find(d => d.key === customer.entrega) || {}).label || customer.entrega;
-  const total = order.reduce((s, i) => s + i.price * i.qty, 0);
+  const total = orderTotal(order, customer.pagamento);
 
   const lines = [];
   lines.push(`Olá! Me chamo *${customer.nome}* e gostaria de finalizar o pedido que fiz no site.`);
@@ -1790,10 +1797,10 @@ function buildWhatsAppMessage(order, customer){
   lines.push('➤ *Itens do pedido:*');
   lines.push('');
   order.forEach(item => {
-    lines.push(`- ${item.qty}x *${item.name}* (${item.tag}) — ${money(item.price * item.qty)}`);
+    lines.push(`- ${item.qty}x *${item.name}* (${item.tag}) — ${money(unitPrice(item, customer.pagamento) * item.qty)}`);
   });
   lines.push('');
-  lines.push(`➤ *Total:* ${money(total)}`);
+  lines.push(`➤ *Total:* ${money(total)}${customer.pagamento === 'Pix' ? ' (com 5% de desconto no Pix)' : ''}`);
   lines.push('');
   lines.push(`➤ *Forma de pagamento:* ${customer.pagamento}`);
   lines.push(`➤ *Forma de entrega:* ${deliveryLabel}`);
@@ -1851,6 +1858,7 @@ function addToCartInternal(product, finish, qty){
       tag: product.tag,
       name: product.name,
       price: product.price,
+      pixPrice: product.pixPrice,
       finish, qty,
       image: product.images[0],
     });
