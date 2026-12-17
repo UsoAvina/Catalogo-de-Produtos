@@ -7,6 +7,9 @@ descrição da mudança.
 
 ---
 
+**V51** — 16/12/2026
+No celular o banner aparece inteiro (com as bolas de discoteca), sem cortes.
+
 **V50** — 16/12/2026
 Banner clicável e "Conheça a nova coleção" como botão de verdade (arquivo
 botao-nova-colecao.webp), com a mesma aparência e efeito ao passar o mouse.

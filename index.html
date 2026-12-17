@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V50
+  Versão: V51
   Data: 13/12/2026
-  Última mudança: "Conheça a nova coleção" virou botão sobre o banner.
+  Última mudança: banner inteiro também no celular.
 -->
 <html lang="pt-BR">
 <head>
@@ -715,10 +715,7 @@
   .banner-cta:hover{ transform:translateY(-3px) scale(1.02); filter:brightness(1.04); }
   .banner-cta:active{ transform:translateY(0) scale(0.99); }
   .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--brown-dark); outline-offset:-4px; }
-  @media (max-width:700px){
-    .banner-stage{ aspect-ratio:auto; height:190px; }
-    .banner-inner{ inset:0 auto 0 50%; height:100%; aspect-ratio:1920/600; transform:translateX(-50%); }
-  }
+  .banner-cta::after{ content:""; position:absolute; inset:-8px; } /* área de toque maior no celular */
 </style>
 </head>
 <body>
