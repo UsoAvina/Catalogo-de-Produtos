@@ -7,6 +7,9 @@ descrição da mudança.
 
 ---
 
+**V48** — 16/12/2026
+Trocas e devoluções: foto e vídeo do produto adicionados à lista de dados.
+
 **V47** — 16/12/2026
 Página Trocas e devoluções preenchida. Categoria Anel removida do menu,
 rodapé, filtros e textos.
