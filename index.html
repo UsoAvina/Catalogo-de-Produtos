@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V48
+  Versão: V50
   Data: 13/12/2026
-  Última mudança: foto e vídeo na lista de dados para devolução.
+  Última mudança: "Conheça a nova coleção" virou botão sobre o banner.
 -->
 <html lang="pt-BR">
 <head>
@@ -704,6 +704,21 @@
   .legal ul{ margin:0 0 12px; padding-left:22px; }
   .legal li{ margin-bottom:8px; }
   .legal strong{ font-weight:600; color:var(--brown-dark); }
+  /* ---- Banner da home (V50) ---- */
+  .home-banner{ background:#ece8e0; border-bottom:1px solid var(--line); }
+  .banner-stage{ position:relative; width:100%; aspect-ratio:1920/600; overflow:hidden; }
+  .banner-inner{ position:absolute; inset:0; }
+  .banner-btn{ display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
+  .banner-btn img{ display:block; width:100%; height:100%; }
+  .banner-cta{ position:absolute; left:32.97%; top:74.83%; width:35.05%; height:22.33%; padding:0; border:0; cursor:pointer;
+    background:url(botao-nova-colecao.webp) center/100% 100% no-repeat; transition:transform .18s ease, filter .18s ease; }
+  .banner-cta:hover{ transform:translateY(-3px) scale(1.02); filter:brightness(1.04); }
+  .banner-cta:active{ transform:translateY(0) scale(0.99); }
+  .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--brown-dark); outline-offset:-4px; }
+  @media (max-width:700px){
+    .banner-stage{ aspect-ratio:auto; height:190px; }
+    .banner-inner{ inset:0 auto 0 50%; height:100%; aspect-ratio:1920/600; transform:translateX(-50%); }
+  }
 </style>
 </head>
 <body>
@@ -751,13 +766,15 @@
 </aside>
 
 
-<section class="brand-message" id="sobre" aria-label="Sobre a Avina">
-  <div class="bm-inner">
-    <div class="bm-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-    <h2 class="bm-title">Por que esperar por um grande evento se o seu hoje já é especial?</h2>
-    <p class="bm-text">A Avina existe para que você celebre a sua própria beleza diariamente. Nossas peças foram escolhidas para estarem com você da rotina mais simples aos momentos inesquecíveis.</p>
-    <p class="bm-closing">Não existe hora marcada para se amar.</p>
-    <div class="bm-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+<section class="home-banner" id="sobre" aria-label="Nova coleção">
+  <div class="banner-stage">
+    <div class="banner-inner">
+      <button type="button" class="banner-btn" id="bannerBtn" aria-label="Ver a nova coleção">
+        <img src="banner-nova-colecao.webp" width="1920" height="600" fetchpriority="high"
+             alt="Nova coleção Avina: A vida é agora.">
+      </button>
+      <button type="button" class="banner-cta" id="bannerCta" aria-label="Conheça a nova coleção"></button>
+    </div>
   </div>
 </section>
 
@@ -1526,6 +1543,7 @@ ATENÇÃO: Nossa equipe responderá em até 48 horas úteis com a autorização 
 Todas as encomendas são enviadas em embalagens devidamente lacradas. Se notar qualquer sinal de violação ou avaria no pacote no momento da entrega, recuse o recebimento e avise-nos imediatamente. Caso receba um item diferente do comprado ou com algum defeito aparente, entre em contato com nossa central em até 7 (sete) dias corridos.`;
 
 const INFO_PAGES = {
+  'quem-somos':               { title:'Quem somos',               text:'' },
   'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'', legal: TROCAS_DEVOLUCOES },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
   'politica-de-privacidade': { title:'Política de privacidade', text:'', legal: POLITICA_PRIVACIDADE },
@@ -1992,10 +2010,9 @@ function scrollToSection(id){
   const top = el.getBoundingClientRect().top + window.scrollY - headerH;
   window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
 }
-function goToAbout(){
-  if (currentView !== 'home'){ homeScrollY = 0; location.hash = '#/'; setTimeout(() => scrollToSection('sobre'), 60); }
-  else scrollToSection('sobre');
-}
+['bannerBtn', 'bannerCta'].forEach(id => document.getElementById(id).addEventListener('click', () => scrollToSection('productGrid')));
+
+function goToAbout(){ location.hash = '#/info/quem-somos'; }
 document.getElementById('menuAboutBtn').addEventListener('click', () => {
   closeMenu();
   goToAbout();

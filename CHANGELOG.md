@@ -7,6 +7,14 @@ descrição da mudança.
 
 ---
 
+**V50** — 16/12/2026
+Banner clicável e "Conheça a nova coleção" como botão de verdade (arquivo
+botao-nova-colecao.webp), com a mesma aparência e efeito ao passar o mouse.
+
+**V49** — 16/12/2026
+Banner da nova coleção (banner-nova-colecao.webp) no lugar da mensagem da
+marca. Clicar nele leva aos produtos. "Quem somos" abre uma página própria.
+
 **V48** — 16/12/2026
 Trocas e devoluções: foto e vídeo do produto adicionados à lista de dados.
 
