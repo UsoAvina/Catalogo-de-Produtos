@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V52** — 17/12/2026
+Zoom da foto do produto agora é maior que a foto da página (formato 4:5,
+ocupa a altura da tela) e as setas ficam dentro da foto.
+
 **V51** — 16/12/2026
 No celular o banner aparece inteiro (com as bolas de discoteca), sem cortes.
 

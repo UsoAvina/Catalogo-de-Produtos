@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V51
+  Versão: V52
   Data: 13/12/2026
-  Última mudança: banner inteiro também no celular.
+  Última mudança: foto do zoom maior.
 -->
 <html lang="pt-BR">
 <head>
@@ -716,6 +716,18 @@
   .banner-cta:active{ transform:translateY(0) scale(0.99); }
   .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--brown-dark); outline-offset:-4px; }
   .banner-cta::after{ content:""; position:absolute; inset:-8px; } /* área de toque maior no celular */
+  /* ---- Zoom da foto maior (V52) ---- */
+  .lightbox-panel{ max-width:min(96vw, 900px); padding:48px 24px 24px; }
+  .lightbox-panel .lb-nav-wrap{ width:100%; max-width:min(100%, 760px, calc((100vh - 190px) * 0.8)); }
+  .lb-image-wrap{ aspect-ratio:4/5; max-width:none; width:100%; }
+  .lb-arrow{ width:44px; height:44px; font-size:1.4rem; z-index:2; }
+  .lb-arrow.prev{ left:10px; }
+  .lb-arrow.next{ right:10px; }
+  @media (max-width:700px){
+    #lightboxOverlay{ padding:8px; }
+    .lightbox-panel{ padding:44px 10px 16px; }
+    .lightbox-panel .lb-nav-wrap{ max-width:min(100%, calc((100vh - 150px) * 0.8)); }
+  }
 </style>
 </head>
 <body>
