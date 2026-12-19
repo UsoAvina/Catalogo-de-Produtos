@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V53** — 18/12/2026
+Fotos otimizadas (WebP, até 1200 px). O site agora verifica se a foto existe
+sem baixá-la e carrega as fotos dos cartões só quando aparecem na tela.
+
 **V52** — 17/12/2026
 Zoom da foto do produto agora é maior que a foto da página (formato 4:5,
 ocupa a altura da tela) e as setas ficam dentro da foto.

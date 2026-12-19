@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V52
+  Versão: V53
   Data: 13/12/2026
-  Última mudança: foto do zoom maior.
+  Última mudança: carregamento de fotos mais rápido (WebP + verificação leve).
 -->
 <html lang="pt-BR">
 <head>
@@ -1030,7 +1030,7 @@ const CATEGORY_BY_PREFIX = {
 
 const CSV_FILE = 'produtos.csv';
 const PHOTOS_FOLDER = 'fotos/';
-const IMAGE_EXTENSIONS = ['jpg','jpeg','png','webp'];
+const IMAGE_EXTENSIONS = ['webp','jpg','jpeg','png'];
 const MAX_PHOTOS_PER_PRODUCT = 8;
 
 /* catálogo de exemplo usado apenas se produtos.csv não puder ser lido
@@ -1047,28 +1047,28 @@ const FALLBACK_ROWS = [
   { tag:'PL-003', nome:'Pulseira Berloques', preco:'84.90', disponivel:'sim', acabamentos:'Prata,Ouro Rosé' },
 ];
 
+// Pergunta ao servidor se a foto existe SEM baixá-la (HEAD). Se o navegador não
+// permitir (ex.: arquivo aberto direto do computador), testa carregando a imagem.
 function checkImageExists(url){
-  return new Promise((resolve) => {
+  return fetch(url, { method:'HEAD' }).then(r => r.ok).catch(() => new Promise(resolve => {
     const img = new Image();
     img.onload = () => resolve(true);
     img.onerror = () => resolve(false);
     img.src = url;
-  });
+  }));
 }
 
-async function findPhotoForIndex(tag, index){
-  for (const ext of IMAGE_EXTENSIONS){
-    const url = `${PHOTOS_FOLDER}${tag}-${index}.${ext}`;
-    const ok = await checkImageExists(url);
-    if (ok) return url;
-  }
-  return null;
-}
-
+// Procura TAG-1, TAG-2... Descobre a extensão na primeira foto e reutiliza nas
+// seguintes (assim só a última busca de cada produto retorna "não existe").
 async function discoverImages(tag, category){
   const found = [];
+  let ext = null;
   for (let i = 1; i <= MAX_PHOTOS_PER_PRODUCT; i++){
-    const url = await findPhotoForIndex(tag, i);
+    let url = null;
+    for (const e of (ext ? [ext] : IMAGE_EXTENSIONS)){
+      const candidate = `${PHOTOS_FOLDER}${tag}-${i}.${e}`;
+      if (await checkImageExists(candidate)){ url = candidate; ext = e; break; }
+    }
     if (!url) break;
     found.push(url);
   }
@@ -1214,7 +1214,7 @@ function cardHTML(p){
   return `
     <a class="card" href="#/produto/${encodeURIComponent(p.tag)}">
       <div class="photo-wrap">
-        <img src="${p.images[0]}" alt="${esc(p.name)}">
+        <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" decoding="async">
         ${!p.available ? '<span class="badge-soldout">Esgotado</span>' : ''}
       </div>
       <div class="card-info">
@@ -1372,7 +1372,7 @@ function renderProductPage(){
           ${p.images.map((src, i) => `<button class="pp-thumb ${i===index?'active':''}" data-thumb="${i}" aria-label="Foto ${i+1}"><img src="${src}" alt=""></button>`).join('')}
         </div>
         <div class="pp-main" data-zoom>
-          <img src="${p.images[index]}" alt="${esc(p.name)}">
+          <img src="${p.images[index]}" alt="${esc(p.name)}" fetchpriority="high" decoding="async">
           ${!p.available ? '<span class="badge-soldout">Esgotado</span>' : ''}
         </div>
       </div>
