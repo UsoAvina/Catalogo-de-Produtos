@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V57
+  Versão: V58
   Data: 13/12/2026
-  Última mudança: texto Quem somos; hierarquia do rodapé.
+  Última mudança: molduras das fotos quadradas (sem cortar a peça).
 -->
 <html lang="pt-BR">
 <head>
@@ -722,6 +722,21 @@
   .site-footer .foot-link{ font-weight:400; color:rgba(250,246,240,0.68); opacity:1; }
   .site-footer .foot-link:hover{ color:#ffffff; text-decoration:underline; }
   .site-footer .foot-info{ color:rgba(250,246,240,0.68); }
+  /* ---- Fotos quadradas e zoom grande (V58) ---- */
+  .photo-wrap{ aspect-ratio:1/1; }
+  .pp-main{ aspect-ratio:1/1; }
+  .pp-thumb{ aspect-ratio:1/1; }
+  .lightbox-panel{ max-width:min(96vw, 900px); padding:48px 24px 24px; }
+  .lightbox-panel .lb-nav-wrap{ width:100%; max-width:min(100%, 820px, calc(100vh - 190px)); }
+  .lb-image-wrap{ aspect-ratio:1/1; max-width:none; width:100%; }
+  .lb-arrow{ width:44px; height:44px; font-size:1.4rem; z-index:2; }
+  .lb-arrow.prev{ left:10px; }
+  .lb-arrow.next{ right:10px; }
+  @media (max-width:700px){
+    #lightboxOverlay{ padding:8px; }
+    .lightbox-panel{ padding:44px 10px 16px; }
+    .lightbox-panel .lb-nav-wrap{ max-width:min(100%, calc(100vh - 150px)); }
+  }
 </style>
 </head>
 <body>
