@@ -7,6 +7,9 @@ descrição da mudança.
 
 ---
 
+**V55** — 20/12/2026
+Marrom escuro do site (cabeçalho, menu, botões, rodapé) padronizado em #352B28.
+
 **V54** — 19/12/2026
 Banner de Natal (banner-natal.webp) no lugar do anterior, sem botão. O
 botão de sobreposição foi removido.
