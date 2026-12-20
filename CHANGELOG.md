@@ -132,7 +132,7 @@ de categoria.
 
 **V30** — 13/12/2026
 Na página do produto, o rótulo "Acabamento" virou "Banho". Corrigido o
-problema dos acentos (ex.: "Zirc�nias"): o site agora lê o produtos.csv
+problema dos acentos (ex.: "ZircÃ´nias"): o site agora lê o produtos.csv
 tanto em UTF-8 quanto em ANSI/Windows-1252 (salvo pelo Excel). A coluna
 do CSV pode se chamar "banho" ou "acabamentos".
 
