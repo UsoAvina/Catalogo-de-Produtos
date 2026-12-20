@@ -7,6 +7,11 @@ descrição da mudança.
 
 ---
 
+**V58** — 20/12/2026
+Molduras das fotos (página inicial, produto, miniaturas e zoom) agora são
+quadradas, como as fotos. A peça não é mais cortada nas laterais. O zoom
+grande voltou (uma troca de banner o havia removido sem querer).
+
 **V57** — 20/12/2026
 Página Quem somos com o texto da fundadora. Rodapé com hierarquia: títulos
 em branco, negrito e com linha; links em tom mais suave.
