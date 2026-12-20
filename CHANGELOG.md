@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V57** — 20/12/2026
+Página Quem somos com o texto da fundadora. Rodapé com hierarquia: títulos
+em branco, negrito e com linha; links em tom mais suave.
+
 **V56** — 20/12/2026
 Banner de Natal com botão "Conheça a coleção" (banner-colecao.webp e
 botao-colecao.webp). O botão leva às peças.

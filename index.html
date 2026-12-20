@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V56
+  Versão: V57
   Data: 13/12/2026
-  Última mudança: banner com botão "Conheça a coleção".
+  Última mudança: texto Quem somos; hierarquia do rodapé.
 -->
 <html lang="pt-BR">
 <head>
@@ -596,7 +596,7 @@
   /* ---------- RODAPÉ (V32) ---------- */
   .site-footer{ background:var(--brown-mid); color:var(--white); padding:56px 24px 0; }
   .foot-grid{ max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr) auto; gap:40px; }
-  .foot-title{ font-size:1.15rem; font-weight:400; margin:0 0 22px; color:var(--white); }
+  .foot-title{ font-size:1.15rem; font-weight:400; margin:0 0 22px; color:var(--white); }  /* ajustado em V57 */
   .foot-link{ display:block; background:none; border:none; padding:0; margin:0 0 18px; font:inherit; font-size:0.9rem; letter-spacing:0.01em; text-transform:uppercase; color:var(--white); text-decoration:none; cursor:pointer; text-align:left; opacity:0.92; }
   .foot-link.plain{ text-transform:none; font-size:0.95rem; }
   .foot-link:hover{ opacity:1; text-decoration:underline; }
@@ -715,6 +715,13 @@
   .banner-cta:hover{ transform:translateY(-2px) scale(1.04); filter:brightness(1.06); }
   .banner-cta:active{ transform:scale(0.98); }
   .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--cream); outline-offset:2px; }
+  /* ---- Hierarquia do rodapé (V57): títulos fortes, itens mais suaves ---- */
+  .site-footer .foot-title{ font-size:1.1rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#ffffff;
+    margin:0 0 22px; padding-bottom:12px; border-bottom:1px solid rgba(183,159,123,0.6); }
+  .site-footer .foot-info .foot-title{ padding:0; border:0; margin:0; font-size:1rem; }
+  .site-footer .foot-link{ font-weight:400; color:rgba(250,246,240,0.68); opacity:1; }
+  .site-footer .foot-link:hover{ color:#ffffff; text-decoration:underline; }
+  .site-footer .foot-info{ color:rgba(250,246,240,0.68); }
 </style>
 </head>
 <body>
@@ -1536,8 +1543,16 @@ ATENÇÃO: Nossa equipe responderá em até 48 horas úteis com a autorização 
 4. PEDIDO EM DESACORDO OU EMBALAGEM VIOLADA
 Todas as encomendas são enviadas em embalagens devidamente lacradas. Se notar qualquer sinal de violação ou avaria no pacote no momento da entrega, recuse o recebimento e avise-nos imediatamente. Caso receba um item diferente do comprado ou com algum defeito aparente, entre em contato com nossa central em até 7 (sete) dias corridos.`;
 
+const QUEM_SOMOS = `Olá! Eu sou Pamella Reis, fundadora da nossa loja de semijoias AVINA localizada em Itabira MG. Este projeto nasceu da vontade de levar às mulheres peças que unam delicadeza, bom gosto e durabilidade — daquelas que fazem a gente se sentir ainda mais bonita e confiante no mesmo instante em que coloca.
+
+Acredito que as semijoias têm um poder especial: elas contam histórias, marcam momentos inesquecíveis e transformam até o look mais básico em algo único. Por isso, cada peça do nosso catálogo é selecionada pessoalmente por mim, com um olhar atento à qualidade dos banhos (em Ouro 18k e Prata), ao acabamento impecável e ao equilíbrio entre os clássicos atemporais e as tendências mais atuais.
+
+Aqui, você não encontra apenas acessórios, mas um atendimento próximo, cuidado e feito de verdade. Cada pedido é preparado com muito carinho e dedicação, do momento da escolha até a hora de chegar às suas mãos.
+
+Fico muito feliz em ter você aqui e em poder fazer parte dos seus dias e das suas conquistas. Sinta-se em casa para explorar o catálogo e escolher a peça que mais combina com a sua essência!`;
+
 const INFO_PAGES = {
-  'quem-somos':               { title:'Quem somos',               text:'' },
+  'quem-somos':               { title:'Quem somos',               text:'', legal: QUEM_SOMOS },
   'trocas-e-devolucoes':     { title:'Trocas e devoluções',     text:'', legal: TROCAS_DEVOLUCOES },
   'perguntas-frequentes':    { title:'Perguntas frequentes',    text:'' },
   'politica-de-privacidade': { title:'Política de privacidade', text:'', legal: POLITICA_PRIVACIDADE },
