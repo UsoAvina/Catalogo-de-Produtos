@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V54** — 19/12/2026
+Banner de Natal (banner-natal.webp) no lugar do anterior, sem botão. O
+botão de sobreposição foi removido.
+
 **V53** — 18/12/2026
 Fotos otimizadas (WebP, até 1200 px). O site agora verifica se a foto existe
 sem baixá-la e carrega as fotos dos cartões só quando aparecem na tela.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V53
+  Versão: V54
   Data: 13/12/2026
-  Última mudança: carregamento de fotos mais rápido (WebP + verificação leve).
+  Última mudança: banner de Natal (sem botão).
 -->
 <html lang="pt-BR">
 <head>
@@ -704,30 +704,11 @@
   .legal ul{ margin:0 0 12px; padding-left:22px; }
   .legal li{ margin-bottom:8px; }
   .legal strong{ font-weight:600; color:var(--brown-dark); }
-  /* ---- Banner da home (V50) ---- */
-  .home-banner{ background:#ece8e0; border-bottom:1px solid var(--line); }
-  .banner-stage{ position:relative; width:100%; aspect-ratio:1920/600; overflow:hidden; }
-  .banner-inner{ position:absolute; inset:0; }
-  .banner-btn{ display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
-  .banner-btn img{ display:block; width:100%; height:100%; }
-  .banner-cta{ position:absolute; left:32.97%; top:74.83%; width:35.05%; height:22.33%; padding:0; border:0; cursor:pointer;
-    background:url(botao-nova-colecao.webp) center/100% 100% no-repeat; transition:transform .18s ease, filter .18s ease; }
-  .banner-cta:hover{ transform:translateY(-3px) scale(1.02); filter:brightness(1.04); }
-  .banner-cta:active{ transform:translateY(0) scale(0.99); }
-  .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--brown-dark); outline-offset:-4px; }
-  .banner-cta::after{ content:""; position:absolute; inset:-8px; } /* área de toque maior no celular */
-  /* ---- Zoom da foto maior (V52) ---- */
-  .lightbox-panel{ max-width:min(96vw, 900px); padding:48px 24px 24px; }
-  .lightbox-panel .lb-nav-wrap{ width:100%; max-width:min(100%, 760px, calc((100vh - 190px) * 0.8)); }
-  .lb-image-wrap{ aspect-ratio:4/5; max-width:none; width:100%; }
-  .lb-arrow{ width:44px; height:44px; font-size:1.4rem; z-index:2; }
-  .lb-arrow.prev{ left:10px; }
-  .lb-arrow.next{ right:10px; }
-  @media (max-width:700px){
-    #lightboxOverlay{ padding:8px; }
-    .lightbox-panel{ padding:44px 10px 16px; }
-    .lightbox-panel .lb-nav-wrap{ max-width:min(100%, calc((100vh - 150px) * 0.8)); }
-  }
+  /* ---- Banner da home (V54) ---- */
+  .home-banner{ background:#352b28; border-bottom:1px solid var(--line); }
+  .banner-btn{ display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; }
+  .banner-btn img{ display:block; width:100%; height:auto; aspect-ratio:3/1; }
+  .banner-btn:focus-visible{ outline:2px solid var(--cream); outline-offset:-4px; }
 </style>
 </head>
 <body>
@@ -775,16 +756,11 @@
 </aside>
 
 
-<section class="home-banner" id="sobre" aria-label="Nova coleção">
-  <div class="banner-stage">
-    <div class="banner-inner">
-      <button type="button" class="banner-btn" id="bannerBtn" aria-label="Ver a nova coleção">
-        <img src="banner-nova-colecao.webp" width="1920" height="600" fetchpriority="high"
-             alt="Nova coleção Avina: A vida é agora.">
-      </button>
-      <button type="button" class="banner-cta" id="bannerCta" aria-label="Conheça a nova coleção"></button>
-    </div>
-  </div>
+<section class="home-banner" id="sobre" aria-label="Natal Avina">
+  <button type="button" class="banner-btn" id="bannerBtn" aria-label="Ver os produtos">
+    <img src="banner-natal.webp" width="2880" height="960" fetchpriority="high"
+         alt="Clássicas e atemporais: uma seleção de peças pensadas em presentear. #usoavina">
+  </button>
 </section>
 
 <main>
@@ -2019,7 +1995,7 @@ function scrollToSection(id){
   const top = el.getBoundingClientRect().top + window.scrollY - headerH;
   window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
 }
-['bannerBtn', 'bannerCta'].forEach(id => document.getElementById(id).addEventListener('click', () => scrollToSection('productGrid')));
+document.getElementById('bannerBtn').addEventListener('click', () => scrollToSection('productGrid'));
 
 function goToAbout(){ location.hash = '#/info/quem-somos'; }
 document.getElementById('menuAboutBtn').addEventListener('click', () => {
