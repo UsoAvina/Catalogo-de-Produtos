@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
   Site Avina — Catálogo de Produtos
-  Versão: V55
+  Versão: V56
   Data: 13/12/2026
-  Última mudança: marrom escuro padronizado em #352B28.
+  Última mudança: banner com botão "Conheça a coleção".
 -->
 <html lang="pt-BR">
 <head>
@@ -704,11 +704,17 @@
   .legal ul{ margin:0 0 12px; padding-left:22px; }
   .legal li{ margin-bottom:8px; }
   .legal strong{ font-weight:600; color:var(--brown-dark); }
-  /* ---- Banner da home (V54) ---- */
+  /* ---- Banner da home (V56) ---- */
   .home-banner{ background:#352b28; border-bottom:1px solid var(--line); }
-  .banner-btn{ display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; }
-  .banner-btn img{ display:block; width:100%; height:auto; aspect-ratio:3/1; }
-  .banner-btn:focus-visible{ outline:2px solid var(--cream); outline-offset:-4px; }
+  .banner-stage{ position:relative; width:100%; aspect-ratio:3/1; }
+  .banner-btn{ display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
+  .banner-btn img{ display:block; width:100%; height:100%; }
+  .banner-cta{ position:absolute; left:40.80%; top:86.46%; width:18.40%; height:9.375%; padding:0; border:0; cursor:pointer;
+    background:url(botao-colecao.webp) center/100% 100% no-repeat; transition:transform .18s ease, filter .18s ease; }
+  .banner-cta::after{ content:""; position:absolute; inset:-16px -12px; } /* área de toque maior no celular */
+  .banner-cta:hover{ transform:translateY(-2px) scale(1.04); filter:brightness(1.06); }
+  .banner-cta:active{ transform:scale(0.98); }
+  .banner-cta:focus-visible, .banner-btn:focus-visible{ outline:2px solid var(--cream); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -756,11 +762,14 @@
 </aside>
 
 
-<section class="home-banner" id="sobre" aria-label="Natal Avina">
-  <button type="button" class="banner-btn" id="bannerBtn" aria-label="Ver os produtos">
-    <img src="banner-natal.webp" width="2880" height="960" fetchpriority="high"
-         alt="Clássicas e atemporais: uma seleção de peças pensadas em presentear. #usoavina">
-  </button>
+<section class="home-banner" id="sobre" aria-label="Coleção de Natal Avina">
+  <div class="banner-stage">
+    <button type="button" class="banner-btn" id="bannerBtn" aria-label="Ver as peças da coleção">
+      <img src="banner-colecao.webp" width="2880" height="960" fetchpriority="high"
+           alt="Clássicas e atemporais: uma seleção de peças pensadas em presentear. #usoavina">
+    </button>
+    <button type="button" class="banner-cta" id="bannerCta" aria-label="Conheça a coleção"></button>
+  </div>
 </section>
 
 <main>
@@ -1995,7 +2004,7 @@ function scrollToSection(id){
   const top = el.getBoundingClientRect().top + window.scrollY - headerH;
   window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
 }
-document.getElementById('bannerBtn').addEventListener('click', () => scrollToSection('productGrid'));
+['bannerBtn', 'bannerCta'].forEach(id => document.getElementById(id).addEventListener('click', () => scrollToSection('productGrid')));
 
 function goToAbout(){ location.hash = '#/info/quem-somos'; }
 document.getElementById('menuAboutBtn').addEventListener('click', () => {

@@ -7,6 +7,10 @@ descrição da mudança.
 
 ---
 
+**V56** — 20/12/2026
+Banner de Natal com botão "Conheça a coleção" (banner-colecao.webp e
+botao-colecao.webp). O botão leva às peças.
+
 **V55** — 20/12/2026
 Marrom escuro do site (cabeçalho, menu, botões, rodapé) padronizado em #352B28.
 
